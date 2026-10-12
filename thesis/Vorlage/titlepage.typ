@@ -1,5 +1,35 @@
 #import "locale.typ": *
 
+#let aligned-label-grid(cells, language, university-short) = context {
+  let labels = (
+    text(weight: "semibold")[Name:],
+    text(weight: "semibold")[Kurs:],
+    text(weight: "semibold")[Matrikelnummer:],
+    text(weight: "semibold")[Unternehmen:],
+    text(weight: "semibold", TITLEPAGE_TIME.at(language) + [:]),
+    text(weight: "semibold", TITLEPAGE_COMPANY_SUPERVISOR.at(language) + [:]),
+    text(weight: "semibold", TITLEPAGE_SUPERVISOR.at(language) + university-short + [:]),
+    text(weight: "semibold", TITLEPAGE_SIGNATURE.at(language) + [:]),
+  )
+
+  let label-width = 0pt
+  for label in labels {
+    let measured-width = measure(label).width
+    if measured-width > label-width {
+      label-width = measured-width
+    }
+  }
+
+  block(width: 100%)[
+    #grid(
+      columns: (label-width, 1fr),
+      row-gutter: 11pt,
+      column-gutter: 2.5em,
+      ..cells,
+    )
+  ]
+}
+
 #let titlepage(
   authors,
   date,
@@ -55,7 +85,7 @@
   }
 
   // title
-  align(center, text(weight: "semibold", font: heading-font, 2em, title))
+  align(center, text(weight: "semibold", font: heading-font, 18pt, title))
 
   if (many-authors) {
     v(0.5em)
@@ -165,33 +195,10 @@
     v(2em)
   }
 
-  // authors
-  grid(
-    columns: 100%,
-    gutter: if (many-authors) {
-      14pt
-    } else {
-      18pt
-    },
-    ..authors.map(author => align(
-      center,
-      {
-        text(weight: "medium", 1.25em, author.name)
-      },
-    ))
-  )
-
-  if (many-authors) {
-    v(0.8em)
-  } else {
-    v(2em)
-  }
-
   // date
   align(
     center,
     text(
-      1.2em,
       if (type(date) == datetime) {
         date.display(date-format)
       } else {
@@ -200,7 +207,71 @@
     ),
   )
 
-  v(1fr)
+  v(4em)
+
+  // Keep each author's details together so they are easy to associate.
+  let author-cells = ()
+  for (index, author) in authors.enumerate() {
+    if index > 0 {
+      author-cells.push([])
+      author-cells.push([])
+    }
+
+    let company-address = ""
+    if (
+      "name" in author.company and
+      author.company.name != none and
+      author.company.name != ""
+    ) {
+      company-address += author.company.name
+    } else {
+      panic("Author '" + author.name + "' is missing a company name. Add the 'name' attribute to the company object.")
+    }
+    if (
+      "post-code" in author.company and
+      author.company.post-code != none and
+      author.company.post-code != ""
+    ) {
+      company-address += ", " + author.company.post-code
+    }
+    if (
+      "city" in author.company and
+      author.company.city != none and
+      author.company.city != ""
+    ) {
+      company-address += ", " + author.company.city
+    } else {
+      panic("Author '" + author.name + "' is missing the city of the company. Add the 'city' attribute to the company object.")
+    }
+    if (
+      "country" in author.company and
+      author.company.country != none and
+      author.company.country != ""
+    ) {
+      company-address += ", " + author.company.country
+    }
+
+    author-cells.push(text(weight: "semibold")[Name:])
+    author-cells.push(author.name)
+    author-cells.push(text(weight: "semibold")[Kurs:])
+    author-cells.push(author.course)
+    author-cells.push(text(weight: "semibold")[Matrikelnummer:])
+    author-cells.push(author.student-id)
+    if (not at-university) {
+      author-cells.push(text(weight: "semibold")[Unternehmen:])
+      author-cells.push(text(company-address))
+    }
+  }
+
+  aligned-label-grid(author-cells, language, university-short)
+
+  if (many-authors) {
+    v(0.8em)
+  } else {
+    v(2em)
+  }
+
+  v(1em)
 
   // author information
   // Build the list of label/value cells dynamically so that rows for
@@ -212,70 +283,6 @@
   if (project-timeframe != none) {
     author-info-cells.push(text(weight: "semibold", TITLEPAGE_TIME.at(language)) + [:])
     author-info-cells.push(text(project-timeframe))
-  }
-
-  // students
-  author-info-cells.push(text(weight: "semibold", TITLEPAGE_STUDENT_ID.at(language)))
-  author-info-cells.push(stack(
-    dir: ttb,
-    for author in authors {
-      text([#author.student-id, #author.course])
-      linebreak()
-    },
-  ))
-
-  // company
-  if (not at-university) {
-    author-info-cells.push(text(weight: "semibold", TITLEPAGE_COMPANY.at(language)))
-    author-info-cells.push(stack(
-      dir: ttb,
-      for author in authors {
-        let company-address = ""
-
-        // company name
-        if (
-          "name" in author.company and
-          author.company.name != none and
-          author.company.name != ""
-          ) {
-          company-address += author.company.name
-        } else {
-          panic("Author '" + author.name + "' is missing a company name. Add the 'name' attribute to the company object.")
-        }
-
-        // company address (optional)
-        if (
-          "post-code" in author.company and
-          author.company.post-code != none and
-          author.company.post-code != ""
-          ) {
-          company-address += text([, #author.company.post-code])
-        }
-
-        // company city
-        if (
-          "city" in author.company and
-          author.company.city != none and
-          author.company.city != ""
-          ) {
-          company-address += text([, #author.company.city])
-        } else {
-          panic("Author '" + author.name + "' is missing the city of the company. Add the 'city' attribute to the company object.")
-        }
-
-        // company country (optional)
-        if (
-          "country" in author.company and
-          author.company.country != none and
-          author.company.country != ""
-        ) {
-          company-address += text([, #author.company.country])
-        }
-
-        company-address
-        linebreak()
-      },
-    ))
   }
 
   // company supervisor
@@ -300,16 +307,11 @@
   }
 
   // signature
-  author-info-cells.push(text(
+  author-info-cells.push(v(11pt) + text(
     weight: "semibold",
     TITLEPAGE_SIGNATURE.at(language) + [:]
   ))
-  author-info-cells.push(align(bottom)[#line(length: 8em)])
+  author-info-cells.push(v(11pt) + align(bottom)[#line(length: 8em)])
 
-  grid(
-    columns: (auto, auto),
-    row-gutter: 11pt,
-    column-gutter: 2.5em,
-    ..author-info-cells
-  )
+  aligned-label-grid(author-info-cells, language, university-short)
 }

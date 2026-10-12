@@ -1,5 +1,5 @@
-#import "locale.typ": GLOSSARY
-#import "shared-lib.typ": display, display-link
+#import "../Vorlage/locale.typ": GLOSSARY
+#import "../Vorlage/shared-lib.typ": display, display-link
 
 #let prefix = "glossary-state-"
 #let glossary-state = state("glossary", none)

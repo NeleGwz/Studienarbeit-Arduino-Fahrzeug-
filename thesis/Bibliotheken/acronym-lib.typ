@@ -1,5 +1,5 @@
-#import "locale.typ": ACRONYMS
-#import "shared-lib.typ": display, display-link, assert-in-dict
+#import "../Vorlage/locale.typ": ACRONYMS
+#import "../Vorlage/shared-lib.typ": display, display-link, assert-in-dict
 
 #let prefix = "acronym-state-"
 #let acros = state("acronyms", none)

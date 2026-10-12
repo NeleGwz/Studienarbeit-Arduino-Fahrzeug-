@@ -15,8 +15,7 @@ Modellfahrzeug unter Einsatz von TinyML (mögliche Veränderung)
 Eine Kamera erfasst die Handposition beziehungsweise definierte Handgesten. Ein Arduino wertet das Kamerabild lokal aus und überträgt den erkannten Steuerbefehl drahtlos an einen zweiten Arduino im Modellfahrzeug. Dieser steuert Fahrmotor und Lenkung über geeignete Leistungselektronik. Bei ausbleibender oder unsicherer Erkennung stoppt das Fahrzeug
 automatisch.
 
-## Projektstruktur
-
+## ProjektstrukturSt
 - `src/` – Quellcode
 - `test/` – Tests
 - `docs/` – Dokumentation

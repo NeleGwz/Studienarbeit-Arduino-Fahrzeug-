@@ -1,6 +1,6 @@
 #import "@preview/codelst:2.0.2": *
-#import "acronym-lib.typ": init-acronyms, print-acronyms, acr, acrpl, acrs, acrspl, acrl, acrlpl, acrf, acrfpl
-#import "../glossary-lib.typ": init-glossary, print-glossary, gls
+#import "../Bibliotheken/acronym-lib.typ": init-acronyms, print-acronyms, acr, acrpl, acrs, acrspl, acrl, acrlpl, acrf, acrfpl
+#import "../Bibliotheken/glossary-lib.typ": init-glossary, print-glossary, gls
 #import "locale.typ": TABLE_OF_CONTENTS, LIST_OF_FIGURES, LIST_OF_TABLES, CODE_SNIPPETS, APPENDIX, REFERENCES
 #import "titlepage.typ": *
 #import "confidentiality-statement.typ": *
@@ -79,8 +79,8 @@
   bib-style: "ieee",
   heading-numbering: "1.1",
   math-numbering: "(1)",
-  page-numbering: (preface: "I", main: "1 / 1", appendix: "a"),
-  logo-left: image("dhbw.svg"),
+  page-numbering: (preface: "I", main: "1", appendix: "a"),
+  logo-left: image("../Bilder/Logos/dhbw.svg"),
   logo-right: none,
   logo-size-ratio: "1:1",
   header-logo-height: 1.2cm,
@@ -165,8 +165,8 @@
   }
 
   // save heading and body font families in variables
-  let body-font = "Open Sans"
-  let heading-font = "Montserrat"
+  let body-font = "Arial"
+  let heading-font = "Arial"
 
   // customize look of figure
   set figure.caption(separator: [ --- ], position: bottom)
