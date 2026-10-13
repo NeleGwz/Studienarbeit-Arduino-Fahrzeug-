@@ -1,15 +1,18 @@
 = Einleitung
+== Motivation
 
-Hier steht deine Einleitung. Das dient jetzt einfach mal als ein Test. Das ist jetzt ein Test mit meiner Quelle @PluginsZoteroZotero. hallo, Test Nele
-Test Nele 2
 == Problemstellung
 
 Beschreibe das Problem, den Kontext und den Nutzen deiner Arbeit.
 
-== Ziel der Arbeit
+== Zielsetzung und Anforderungen
 
-Formuliere die Forschungsfrage und die Ziele der Arbeit.
 
-== Test
+== Forschungsfragen
+=== Übergeordnete Forschungsfrage
+=== Teilforschungsfrage A
+=== Teilforschungsfrage B
+=== Zusammenhang der Teilforschungsfragen 
+-> evtl. Abbildung und kurze Beschreibung des Zusammenhangs
 
-Das ist ein Test für Claudia. 
+== Aufgabenaufteilung
