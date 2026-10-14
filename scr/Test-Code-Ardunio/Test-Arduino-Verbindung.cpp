@@ -1,4 +1,4 @@
- //Test-Code für Arduino-Verbindung Orange blinkt
+//Test-Code für Arduino-Verbindung Orange blinkt
 
 void setup() {
 
