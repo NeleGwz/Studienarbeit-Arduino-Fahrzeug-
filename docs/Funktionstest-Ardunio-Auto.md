@@ -170,7 +170,7 @@ Arduino Nano           Servo
 
 
 
-5V    ---------------> Rot
+VUSB    ---------------> Rot
 
 GND   ---------------> Braun/Schwarz
 
