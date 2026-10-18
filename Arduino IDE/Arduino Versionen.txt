@@ -1,0 +1,13 @@
+Arduino Nano 33 BLE Sense Lite
+
+Version: Arduino IDE 2.3.10
+
+Bibliotheken runterladen: 
+
+Servo
+ArduinoBLE inkl.Arduino_SpiNINA (automatisch, wenn BLE runtergeladen wird)
+Arduino_OV767X
+
+Board Paket runterladen:
+
+Arduino Mbed OS Nano Boards

@@ -1,18 +1,329 @@
+#import "@preview/fletcher:0.5.8": diagram, node, edge
+
 = Einleitung
+
 == Motivation
+- Berührungslose Mensch-Maschine-Interaktion gewinnt an Bedeutung
+  - Gestensteuerung als natürliche, intuitive Form der Bedienung ohne physisches Eingabegerät
+  - Einsatzfelder: Infotainment im Fahrzeug, Robotik, Medizintechnik (sterile Umgebungen),
+    AR/VR, Industrie (Bedienung mit Handschuhen, verschmutzte Umgebungen)
+  // QUELLE: Übersichtsarbeit Gestenerkennung in der HCI,
+  //         z.B. Rautaray & Agrawal (2015), Vision based hand gesture recognition
+  //         for human computer interaction: a survey, Artificial Intelligence Review
+
+  - Technologischer Wandel in der Gestenerkennung
+  - Früher: spezielle Sensorik nötig (Datenhandschuhe, Tiefenkameras wie Kinect, Leap Motion)
+  - Heute: vortrainierte ML-Modelle erkennen Hände mit handelsüblicher RGB-Kamera in Echtzeit
+  - MediaPipe Hands als frei verfügbares Framework: 21 Hand-Landmarks pro Bild, ohne eigenes Training
+  // QUELLE: Zhang et al. (2020), MediaPipe Hands: On-device Real-time Hand Tracking, arXiv:2006.10214
+  // QUELLE: Lugaresi et al. (2019), MediaPipe: A Framework for Building Perception Pipelines, arXiv:1906.08172
+
+- Lücke zwischen Erkennung und physischer Aktion
+  - Viele Arbeiten bewerten Gestenerkennung isoliert (Genauigkeit auf Datensätzen)
+  - Bei Steuerung eines realen Systems kommen hinzu: Latenz, Übertragung, Fehlverhalten mit realen Folgen
+  - Zuverlässigkeit unter realen Umgebungsbedingungen (Licht, Abstand, Nutzer) entscheidend für Praxistauglichkeit
+  // QUELLE: Arbeit, die Einfluss von Licht/Hintergrund auf Handerkennung zeigt
+  //         (bei Literaturrecherche Kap. 2 gezielt suchen)
+
+- Modellfahrzeug als Demonstrator
+  - Kostengünstige, sichere Testplattform für eine vollständige Wirkkette Kamera -> Erkennung -> Funk -> Aktorik
+  - Erkenntnisse übertragbar auf: Fernsteuerung mobiler Roboter, fahrerlose Transportsysteme,
+    assistive Technologien (z.B. Rollstuhlsteuerung für Menschen mit eingeschränkter Motorik)
+  // QUELLE (optional): Beispielarbeit Gestensteuerung mobiler Roboter oder assistiver Systeme
+
+- Wirtschaftliche und nachhaltige Aspekte
+  - Standardhardware (Webcam/Laptop) und Open-Source-Software statt teurer Spezialsensorik
+  - Weiterverwendung eines vorhandenen RC-Fahrzeugs inkl. Fahrtregler und Servo statt Neukauf
+  - Geringer Materialeinsatz (Budgetrahmen im zweistelligen Euro-Bereich)
+  // keine Quelle nötig (eigene Projektdaten), Verweis auf Materialliste im Anhang
+
+- Überleitung
+  - Offen ist, wie zuverlässig und schnell eine solche Kette unter wechselnden Bedingungen
+    tatsächlich funktioniert -> Problemstellung
 
 == Problemstellung
 
-Beschreibe das Problem, den Kontext und den Nutzen deiner Arbeit.
+- Kontext: Gestensteuerung als verteilte Wirkkette
+  - Kette aus mehreren Teilsystemen: Kamera -> Handerkennung (MediaPipe) -> Gestenklassifikation
+    -> Befehlserzeugung -> Funkübertragung (BLE) -> Mikrocontroller -> Fahrtregler/Servo -> Fahrzeugbewegung
+  - Jedes Glied kann Fehler und Verzögerungen verursachen
+  - Gesamtqualität ergibt sich erst aus dem Zusammenspiel, nicht aus Einzelkomponenten
+  -> evtl. Abbildung der Wirkkette (eigene Darstellung)
+
+  - Teilproblem 1: Erkennung unter realen Umgebungsbedingungen (-> Teilforschungsfrage A)
+  - MediaPipe auf großen Datensätzen trainiert, Genauigkeit unter Laborbedingungen angegeben
+  // QUELLE: Zhang et al. (2020), MediaPipe Hands, Angaben zur Genauigkeit
+  - Reale Nutzung weicht davon ab:
+    - Lichtverhältnisse: Dämmerung, Gegenlicht, Kunstlicht, Schatten auf der Hand
+    - Abstand zur Kamera: Hand wird bei großem Abstand klein im Bild, weniger Bildpunkte pro Finger
+    - Unterschiedliche Nutzer: Handgröße, Hautton, Ausführung der Geste, Schmuck/Ärmel
+  // QUELLE: MediaPipe Hands Model Card (Google), enthält Fairness-Auswertung
+  //         über verschiedene Hauttöne und Regionen
+  // QUELLE: Arbeit zum Einfluss von Beleuchtung auf kamerabasierte Handerkennung
+  //         (in Kap. 2 recherchieren)
+  - Unklar, wie stark diese Faktoren die Erkennungsgenauigkeit im konkreten Anwendungsfall beeinflussen
+
+  - Teilproblem 2: Umsetzung in Fahrbefehle in Echtzeit (-> Teilforschungsfrage B)
+  - Steuerung eines bewegten Systems erfordert geringe Latenz
+  - Mensch nimmt Verzögerungen ab ca. 100 ms als spürbar wahr, ab ca. 1 s bricht der Bedienfluss
+  // QUELLE: Miller (1968), Response time in man-computer conversational transactions
+  // QUELLE: Nielsen (1993), Usability Engineering (Grenzwerte 0,1 s / 1 s / 10 s)
+  - Latenz setzt sich aus vielen Anteilen zusammen:
+    - Bildaufnahme (bei 30 fps ca. 33 ms pro Bild)
+    - Verarbeitung MediaPipe und Gestenlogik auf dem Laptop
+    - BLE-Übertragung, abhängig vom Verbindungsintervall
+    // QUELLE: Bluetooth Core Specification (Connection Interval 7,5 ms bis 4 s)
+    - Signalerzeugung Arduino (Servo-/ESC-Signal mit 20 ms Periode)
+    - Mechanische Trägheit von Servo und Antrieb (Servo C 507: 0,17 s / 40°)
+    // QUELLE: Datenblatt Graupner C 507
+  - Anteile und Gesamtlatenz im Vorfeld nicht bekannt, Engpass unklar
+  - Zuverlässigkeit der Funkverbindung: Störungen im 2,4-GHz-Band (WLAN), Verbindungsabbrüche
+  // QUELLE: Literatur zur Koexistenz BLE/WLAN im 2,4-GHz-Band
+
+  - Teilproblem 3: Sicherheit bei Fehlern
+  - Fehlerkennung oder Funkabbruch führt nicht nur zu falscher Anzeige, sondern zu realer Bewegung
+  - Fahrzeug mit 540er-Motor erreicht ungedrosselt hohe Geschwindigkeiten
+  - Anforderung: definierter sicherer Zustand (Stopp) bei jeder Art von Fehler
+  // QUELLE: Grundprinzip "fail-safe" bzw. sicherer Zustand, z.B. DIN EN ISO 12100 (allgemein)
+  //         oder Lehrbuch zur funktionalen Sicherheit
+
+  - Forschungslücke
+  - Bisherige Arbeiten bewerten Gestenerkennung häufig isoliert (Genauigkeit auf Datensätzen)
+  - Systematische Betrachtung der gesamten Kette von Geste bis Fahrzeugreaktion
+    unter variierenden Bedingungen seltener
+  // QUELLE: 2–3 verwandte Arbeiten zur Gestensteuerung von Robotern/Fahrzeugen,
+  //         die keine Ende-zu-Ende-Latenz oder keine Umgebungsvariation untersuchen
+  //         (wichtig! Belegt die Relevanz, in Kap. 2 recherchieren)
+
+
+  - Nutzen der Arbeit
+  - Quantitative Aussagen: Wie gut funktioniert die Erkennung unter welchen Bedingungen?
+  - Aufschlüsselung der Latenz -> Identifikation von Engpässen
+  - Ableitung von Einsatzgrenzen und Handlungsempfehlungen (z.B. Mindestbeleuchtung, optimaler Abstand)
+  - Funktionsfähiger Demonstrator als Grundlage für Weiterentwicklung (Lehre, Robotik)
+
+- Kernproblem in einem Satz (Überleitung zu Zielsetzung)
+  - Es ist nicht bekannt, ob und unter welchen Bedingungen eine kamerabasierte Gestenerkennung
+    mit MediaPipe zuverlässig und schnell genug ist, um ein reales Fahrzeug sicher zu steuern.
+
 
 == Zielsetzung und Anforderungen
 
+- Hauptziel
+  - Entwicklung und Bewertung eines Demonstrators zur kamerabasierten Gestensteuerung
+    eines RC-Modellfahrzeugs (Tamiya Mad Bull)
+  - Gestenerkennung mit MediaPipe auf Laptop mit Webcam,
+    Übertragung per BLE an Arduino Nano 33 BLE im Fahrzeug
+  - Systematische Untersuchung von Zuverlässigkeit und Echtzeitverhalten
+    unter verschiedenen Umgebungsbedingungen
+
+- Teilziele
+  - Z1: Gestenerkennung mit MediaPipe inkl. Zuordnung zu Steuerbefehlen umsetzen (A)
+  - Z2: Einfluss von Licht, Abstand und Nutzer auf die Erkennung messen und bewerten (A)
+  - Z3: Fahrzeugansteuerung über vorhandenen Fahrtregler und Lenkservo umsetzen (B)
+  - Z4: Drahtlose Übertragung mit Sicherheitslogik (Timeout, Stopp) umsetzen (B)
+  - Z5: Ende-zu-Ende-Latenz und Zuverlässigkeit der Befehlsumsetzung messen (B)
+  - Z6: Gesamtbewertung und Ableitung von Einsatzgrenzen (gemeinsam)
+
+- Begriffsklärung (wichtig für Messbarkeit)
+  - Zuverlässigkeit: Anteil korrekt erkannter Gesten und korrekt ausgeführter Fahrbefehle,
+    Anteil Fehlsteuerungen, Stabilität der Verbindung
+  - Echtzeit: hier weiche Echtzeit, d.h. Reaktion innerhalb einer festgelegten Zeitgrenze,
+    gelegentliche Überschreitung führt nicht zum Systemversagen
+  // QUELLE: Kopetz (2011), Real-Time Systems: Design Principles for Distributed
+  //         Embedded Applications, Springer (Definition harte/weiche Echtzeit)
+  - Erkennungsgenauigkeit: Accuracy pro Geste, ergänzend Konfusionsmatrix
+  // QUELLE: Grundlagenwerk Klassifikationsmetriken, z.B. Géron (2022),
+  //         Hands-On Machine Learning, O'Reilly (Details in Kap. 2)
+
+- Anforderungen (mit IDs, damit sie in Kap. 4 und 5 überprüfbar sind)
+  - Funktional
+    - F1: Erkennung von mind. 4 Steuerzuständen (z.B. vorwärts, links, rechts, Stopp)
+    - F2: Drahtlose Übertragung der Befehle an das Fahrzeug
+    - F3: Ansteuerung von Fahrtregler und Lenkservo durch den Arduino
+    - F4: Keine Hand / keine gültige Geste -> Stopp
+  - Nichtfunktional (Zielwerte als Vorschlag, im Team festlegen und begründen)
+    - NF1: Erkennungsgenauigkeit ≥ 90 % unter Normalbedingungen
+    - NF2: Ende-zu-Ende-Latenz (Geste -> Fahrzeugreaktion) ≤ 200–300 ms
+    // QUELLE: Nielsen (1993) bzw. Miller (1968), Wahrnehmungsgrenzen aus 1.2
+    - NF3: Bildverarbeitung mit mind. 15–20 fps auf dem Laptop
+  - Sicherheit
+    - S1: Stopp bei Verbindungsverlust innerhalb ≤ 500 ms (Timeout)
+    - S2: Software-Geschwindigkeitsbegrenzung des Fahrzeugs
+    - S3: Fernabschaltung durch Bediener jederzeit möglich
+  -> evtl. Anforderungen als Tabelle (ID, Beschreibung, Zielwert, Prüfung in Kap. 4)
+
+- Abgrenzung (was die Arbeit bewusst nicht leistet)
+  - Kein eigenes Training eines Erkennungsmodells, MediaPipe wird als vortrainiertes Modell genutzt
+  - Begrenzte Anzahl statischer Gesten, keine dynamischen Gestenfolgen
+  - Keine Ausführung der Erkennung auf dem Mikrocontroller
+  - Tests nur in Innenräumen, begrenzte Zahl an Probanden
+  - Keine normgerechte Not-Aus-Funktion, sondern softwarebasiertes Stoppkonzept
+  - Kein Umbau der Leistungselektronik, Nutzung des vorhandenen Fahrtreglers
+
 
 == Forschungsfragen
+
 === Übergeordnete Forschungsfrage
-=== Teilforschungsfrage A
-=== Teilforschungsfrage B
-=== Zusammenhang der Teilforschungsfragen 
--> evtl. Abbildung und kurze Beschreibung des Zusammenhangs
+- Inwieweit eignet sich eine kamerabasierte Gestenerkennung mittels MediaPipe zur zuverlässigen
+  Echtzeitsteuerung eines Modellfahrzeugs unter verschiedenen Umgebungsbedingungen?
+- Bewertet wird anhand: Erkennungsgenauigkeit (aus A), Latenz und Befehlszuverlässigkeit (aus B),
+  Erfüllung der Anforderungen aus 1.3
+
+=== Teilforschungsfrage A: Gestenerkennung und Bildverarbeitung
+- Welchen Einfluss haben Umgebungsbedingungen wie Lichtverhältnisse, Abstand zur Kamera
+  und unterschiedliche Benutzer auf die Erkennungsgenauigkeit der Gestenerkennung mittels MediaPipe?
+- Untersuchte Einflussgrößen (unabhängige Variablen):
+  - Licht: z.B. 3 Stufen (dunkel / Raumlicht / hell), gemessen in Lux
+  - Abstand: z.B. 0,5 / 1,0 / 1,5 / 2,0 m
+  - Benutzer: mehrere Personen (Handgröße, Hautton, Ausführung)
+- Messgröße (abhängige Variable): Erkennungsgenauigkeit pro Geste und Bedingung,
+  ergänzend Erkennungsausfälle (keine Hand erkannt)
+- Erwartetes Ergebnis: Einsatzbereich (Mindestlicht, optimaler Abstand), Nutzerabhängigkeit
+// QUELLE: MediaPipe Model Card (Fairness-Auswertung) als Vergleich zu eigenen Nutzerergebnissen
+
+=== Teilforschungsfrage B: Fahrzeugsteuerung und Echtzeitverhalten
+- Wie zuverlässig und reaktionsschnell können erkannte Gesten in Fahrbefehle
+  für ein Modellfahrzeug umgesetzt werden?
+- Messgrößen:
+  - Ende-zu-Ende-Latenz, aufgeteilt in Teilstrecken (Erkennung, Übertragung, Aktorik)
+  - Anteil korrekt ausgeführter Befehle, Paketverluste
+  - Reaktionszeit der Sicherheitslogik bei Verbindungsabbruch
+- Erwartetes Ergebnis: Latenzbudget, Identifikation des Engpasses, Nachweis des Stoppverhaltens
+
+=== Zusammenhang der Teilforschungsfragen
+- A betrachtet den Anfang der Wirkkette (Geste -> erkannter Befehl),
+  B das Ende (erkannter Befehl -> Fahrzeugbewegung)
+- Schnittstelle: der erkannte Steuerbefehl inkl. Zeitstempel
+  -> klare Trennung der Verantwortung, gemeinsame Messbasis für die Gesamtlatenz
+- Erst die Kombination beantwortet die übergeordnete Frage:
+  System nur dann geeignet, wenn Erkennung zuverlässig (A) UND Umsetzung schnell und sicher (B)
+- Gegenseitige Abhängigkeit: Erkennungsfehler aus A wirken direkt als Fehlsteuerung in B,
+  Glättung/Filterung in A erhöht die Latenz in B -> Zielkonflikt, wird in Kap. 5 diskutiert
+-> Abbildung: Wirkkette mit Markierung der Bereiche A und B und der Schnittstelle (eigene Darstellung)
+
+Geste → Webcam → MediaPipe → Gestenklassifikation → [Befehl + Zeitstempel] → BLE → Arduino → ESC/Servo → Bewegung
+|——————————————— Teilfrage A ———————————————|        Schnittstelle          |——————— Teilfrage B ———————|
+
+#figure(
+  {
+    set text(size: 9pt)
+    diagram(
+      spacing: (8mm, 10mm),
+      node-stroke: strich,
+      node-corner-radius: 3pt,
+      node-inset: 6pt,
+      edge-stroke: 0.7pt,
+
+      // Hintergrundflächen der Teilbereiche
+      node(enclose: ((-1, 0), (3, 0)), fill: farbe-a, stroke: none, inset: 6pt, layer: -1),
+      node(enclose: ((-1, 2), (3, 2)), fill: farbe-b, stroke: none, inset: 6pt, layer: -1),
+
+      // Bereichsbeschriftungen
+      node((-1, 0), align(left)[*Teilfrage A*\ Gesten-\ erkennung], stroke: none),
+      node((-1, 2), align(left)[*Teilfrage B*\ Fahrzeug-\ steuerung], stroke: none),
+
+      // Teilfrage A: Geste -> Befehl
+      node((0, 0), [Geste\ (Nutzer)], fill: white),
+      node((1, 0), [Webcam], fill: white),
+      node((2, 0), [MediaPipe\ Hands], fill: white),
+      node((3, 0), [Gesten-\ klassifikation], fill: white),
+
+      // Schnittstelle
+      node((3, 1), [Steuerbefehl\ + Zeitstempel], fill: white,
+        stroke: (thickness: strich, dash: "dashed")),
+      node((2, 1), text(style: "italic")[Schnittstelle A/B], stroke: none),
+
+      // Teilfrage B: Befehl -> Bewegung
+      node((3, 2), [BLE-\ Übertragung], fill: white),
+      node((2, 2), [Arduino Nano\ 33 BLE], fill: white),
+      node((1, 2), [Fahrtregler\ / Lenkservo], fill: white),
+      node((0, 2), [Fahrzeug-\ bewegung], fill: white),
+
+      // Wirkkette
+      edge((0, 0), (1, 0), "-|>"),
+      edge((1, 0), (2, 0), "-|>"),
+      edge((2, 0), (3, 0), "-|>"),
+      edge((3, 0), (3, 1), "-|>"),
+      edge((3, 1), (3, 2), "-|>"),
+      edge((3, 2), (2, 2), "-|>"),
+      edge((2, 2), (1, 2), "-|>"),
+      edge((1, 2), (0, 2), "-|>"),
+
+      // Rückkopplung über den Menschen
+      edge((0, 2), (0, 0), "--|>", [visuelle\ Rückmeldung], label-side: right),
+    )
+  },
+  caption: [Wirkkette der Gestensteuerung mit Zuordnung der Teilforschungsfragen (eigene Darstellung)],
+) <wirkkette>
 
 == Aufgabenaufteilung
+1.5 Aufbau der Arbeit und Aufgabenaufteilung
+typst
+Copy code
+== Aufbau der Arbeit und Aufgabenaufteilung
+
+- Aufbau der Arbeit (je Kapitel 1–2 Sätze)
+  - Kap. 2 Stand der Technik: Grundlagen Gestenerkennung und MediaPipe,
+    RC-Fahrzeugtechnik, BLE, Echtzeit; verwandte Arbeiten und Forschungslücke
+  - Kap. 3 Methode und Umsetzung: Systemarchitektur, Umsetzung der Gestenerkennung,
+    Fahrzeugansteuerung und Übertragung, Sicherheitskonzept, Versuchsplanung
+  - Kap. 4 Ergebnisse: Messergebnisse zu Teilfrage A und B, Prüfung der Anforderungen aus 1.3
+  - Kap. 5 Fazit: Beantwortung der Forschungsfragen, kritische Reflexion,
+    Wirtschaftlichkeit und Nachhaltigkeit, Ausblick
+  -> Verweis auf Wirkkette (@wirkkette): Kapitel folgen der Kette von der Geste zur Bewegung
+
+- Grundprinzip der Aufteilung
+  - Arbeit im Zweierteam, Aufteilung entlang der Wirkkette
+  - [Name A]: Teilforschungsfrage A, Gestenerkennung und Bildverarbeitung
+  - [Name B]: Teilforschungsfrage B, Fahrzeugsteuerung und Echtzeitverhalten
+  - Trennlinie: der Steuerbefehl mit Zeitstempel als definierte Schnittstelle (siehe 1.4)
+  - Vorteil: eigenständige, einzeln bewertbare Beiträge bei gemeinsamem Gesamtsystem
+
+  - Gemeinsame Aufgaben
+  - Festlegung der Schnittstelle (Befehlsformat, Zeitstempel, Gestenset)
+  - Systemintegration und Ende-zu-Ende-Tests
+  - Messung der Gesamtlatenz (benötigt Daten aus beiden Teilen)
+  - Einleitung, Fazit, Beantwortung der übergeordneten Forschungsfrage
+  - Projektorganisation: Versionsverwaltung (Git), Literaturverwaltung (Zotero), Typst-Vorlage
+
+- Kennzeichnung im Dokument
+  - Verantwortliche Person pro Kapitel in Tabelle (siehe unten),
+    ggf. zusätzlich Kennzeichnung in der Kapitelüberschrift oder Fußnote
+  // QUELLE: Leitfaden / Prüfungsordnung der Hochschule zu Gruppenarbeiten
+  //         (Vorgabe zur Kennzeichnung prüfen, keine Literaturquelle nötig)
+
+  #figure(
+  {
+    set text(size: 9pt)
+    table(
+      columns: (auto, 1fr, auto),
+      align: (left, left, left),
+      inset: 5pt,
+      stroke: 0.5pt,
+      table.header([*Kapitel*], [*Inhalt*], [*Verantwortung*]),
+
+      [1],   [Einleitung], [gemeinsam],
+
+      table.cell(colspan: 3, fill: luma(240))[*2 Stand der Technik*],
+      [2.x], [Kamerabasierte Gestenerkennung, MediaPipe Hands, Klassifikationsmetriken], [Name A],
+      [2.x], [RC-Fahrzeugtechnik, Mikrocontroller, BLE, Echtzeitsysteme], [Name B],
+      [2.x], [Verwandte Arbeiten und Forschungslücke], [gemeinsam],
+
+      table.cell(colspan: 3, fill: luma(240))[*3 Methode und Umsetzung*],
+      [3.x], [Systemarchitektur und Schnittstelle], [gemeinsam],
+      [3.x], [Umsetzung Gestenerkennung und Befehlserzeugung], [Name A],
+      [3.x], [Umsetzung Fahrzeugansteuerung, Übertragung und Sicherheitslogik], [Name B],
+      [3.x], [Versuchsplanung Umgebungsbedingungen], [Name A],
+      [3.x], [Versuchsplanung Latenz und Zuverlässigkeit], [Name B],
+
+      table.cell(colspan: 3, fill: luma(240))[*4 Ergebnisse*],
+      [4.x], [Ergebnisse Teilforschungsfrage A], [Name A],
+      [4.x], [Ergebnisse Teilforschungsfrage B], [Name B],
+      [4.x], [Gesamtsystem und Anforderungsprüfung], [gemeinsam],
+
+      [5],   [Fazit, Diskussion und Ausblick], [gemeinsam],
+    )
+  },
+  caption: [Aufgabenaufteilung nach Kapiteln],
+) <tab-aufgabenteilung>
