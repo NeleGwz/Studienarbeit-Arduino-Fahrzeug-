@@ -39,7 +39,7 @@
 
 - Überleitung
   - Offen ist, wie zuverlässig und schnell eine solche Kette unter wechselnden Bedingungen
-    tatsächlich funktioniert -> Problemstellung
+    tatsächlich funktioniert -> Problemstellung (vielleicht den Bezug darauf, dass die Arbeit testen soll, wie sinnvoll und zuverlässig diese Gestenerkennung für die Praxis ist -> Wichitgkeit in der Industrie 4.0)
 
 == Problemstellung
 
@@ -49,6 +49,7 @@
   - Jedes Glied kann Fehler und Verzögerungen verursachen
   - Gesamtqualität ergibt sich erst aus dem Zusammenspiel, nicht aus Einzelkomponenten
   -> evtl. Abbildung der Wirkkette (eigene Darstellung)
+  -> mögliche Schwachstellen in den einzelen Komponenten
 
   - Teilproblem 1: Erkennung unter realen Umgebungsbedingungen (-> Teilforschungsfrage A)
   - MediaPipe auf großen Datensätzen trainiert, Genauigkeit unter Laborbedingungen angegeben
@@ -80,7 +81,7 @@
   - Zuverlässigkeit der Funkverbindung: Störungen im 2,4-GHz-Band (WLAN), Verbindungsabbrüche
   // QUELLE: Literatur zur Koexistenz BLE/WLAN im 2,4-GHz-Band
 
-  - Teilproblem 3: Sicherheit bei Fehlern
+  - Teilproblem 3: Sicherheit bei Fehlern (würde in Teilforschungsfrage B behandelt werden -> Ergänzung)
   - Fehlerkennung oder Funkabbruch führt nicht nur zu falscher Anzeige, sondern zu realer Bewegung
   - Fahrzeug mit 540er-Motor erreicht ungedrosselt hohe Geschwindigkeiten
   - Anforderung: definierter sicherer Zustand (Stopp) bei jeder Art von Fehler
