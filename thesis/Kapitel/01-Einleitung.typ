@@ -11,6 +11,24 @@
   //         z.B. Rautaray & Agrawal (2015), Vision based hand gesture recognition
   //         for human computer interaction: a survey, Artificial Intelligence Review
 
+Wie Menschen technische Geräte bedienen, hat sich in den letzten Jahren stark verändert.
+Neben Tastatur, Maus und Touchscreen gibt es immer mehr Bedienkonzepte, bei denen man das
+Gerät gar nicht mehr berühren muss. Eine Möglichkeit dafür ist die Steuerung über Handgesten.
+Gesten werden im Alltag selbstverständlich genutzt, beispielsweise beim Zeigen oder Winken, ohne dass dieser Kommunikationsvorgang bewusst wahrgenommen wird.
+Dadurch gelten sie als eine natürliche und intuitive Form der Mensch-Maschine-Interaktion #cite(<zotero-item-127>, supplement: [S. 1, S.6]).
+Die möglichen Einsatzbereiche sind entsprechend vielfältig. Im Fahrzeug können zum Beispiel
+Funktionen des Infotainmentsystems per Geste bedient werden. Der Fahrer muss dadurch seltener
+den Blick von der Straße nehmen, um nach einem Knopf zu suchen #cite(<zotero-item-127>, supplement: [S. 25]).//Pickering CA (2005) Gesture recognition driver controls. 
+In der Robotik werden Handbewegungen genutzt, um Roboter zu steuern oder Objekte aus der Ferne zu greifen
+@rautaray2015. Im medizinischen Bereich ist vor allem die berührungslose Bedienung interessant:
+Im Operationssaal können Ärztinnen und Ärzte so zum Beispiel Röntgenbilder durchblättern, ohne
+die sterile Umgebung zu verletzen. //@wachs2008,Grätzel
+Weitere Anwendungen finden sich in Virtual und
+Augmented Reality, wo virtuelle Objekte direkt mit der Hand bewegt werden @rautaray2015.
+Auch in der Industrie kann eine Gestensteuerung sinnvoll sein, etwa wenn mit Handschuhen
+gearbeitet wird oder die Umgebung stark verschmutzt ist.
+// QUELLE FEHLT noch für Industrie, siehe Hinweis unten
+
   - Technologischer Wandel in der Gestenerkennung
   - Früher: spezielle Sensorik nötig (Datenhandschuhe, Tiefenkameras wie Kinect, Leap Motion)
   - Heute: vortrainierte ML-Modelle erkennen Hände mit handelsüblicher RGB-Kamera in Echtzeit
@@ -39,7 +57,7 @@
 
 - Überleitung
   - Offen ist, wie zuverlässig und schnell eine solche Kette unter wechselnden Bedingungen
-    tatsächlich funktioniert -> Problemstellung
+    tatsächlich funktioniert -> Problemstellung (vielleicht den Bezug darauf, dass die Arbeit testen soll, wie sinnvoll und zuverlässig diese Gestenerkennung für die Praxis ist -> Wichitgkeit in der Industrie 4.0)
 
 == Problemstellung
 
@@ -49,6 +67,7 @@
   - Jedes Glied kann Fehler und Verzögerungen verursachen
   - Gesamtqualität ergibt sich erst aus dem Zusammenspiel, nicht aus Einzelkomponenten
   -> evtl. Abbildung der Wirkkette (eigene Darstellung)
+  -> mögliche Schwachstellen in den einzelen Komponenten
 
   - Teilproblem 1: Erkennung unter realen Umgebungsbedingungen (-> Teilforschungsfrage A)
   - MediaPipe auf großen Datensätzen trainiert, Genauigkeit unter Laborbedingungen angegeben
@@ -80,7 +99,7 @@
   - Zuverlässigkeit der Funkverbindung: Störungen im 2,4-GHz-Band (WLAN), Verbindungsabbrüche
   // QUELLE: Literatur zur Koexistenz BLE/WLAN im 2,4-GHz-Band
 
-  - Teilproblem 3: Sicherheit bei Fehlern
+  - Teilproblem 3: Sicherheit bei Fehlern (würde in Teilforschungsfrage B behandelt werden -> Ergänzung)
   - Fehlerkennung oder Funkabbruch führt nicht nur zu falscher Anzeige, sondern zu realer Bewegung
   - Fahrzeug mit 540er-Motor erreicht ungedrosselt hohe Geschwindigkeiten
   - Anforderung: definierter sicherer Zustand (Stopp) bei jeder Art von Fehler
