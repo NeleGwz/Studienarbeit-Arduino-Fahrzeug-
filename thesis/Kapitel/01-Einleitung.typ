@@ -6,7 +6,7 @@
 - Berührungslose Mensch-Maschine-Interaktion gewinnt an Bedeutung
   - Gestensteuerung als natürliche, intuitive Form der Bedienung ohne physisches Eingabegerät
   - Einsatzfelder: Infotainment im Fahrzeug, Robotik, Medizintechnik (sterile Umgebungen),
-    AR/VR, Industrie (Bedienung mit Handschuhen, verschmutzte Umgebungen)
+    AR/VR, Industrie (Bedienung mit Handschuhen, verschmutzte Umgebungen) //Quelle 
   // QUELLE: Übersichtsarbeit Gestenerkennung in der HCI,
   //         z.B. Rautaray & Agrawal (2015), Vision based hand gesture recognition
   //         for human computer interaction: a survey, Artificial Intelligence Review
