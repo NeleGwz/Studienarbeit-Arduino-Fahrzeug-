@@ -3,13 +3,6 @@
 = Einleitung
 
 == Motivation
-- Berührungslose Mensch-Maschine-Interaktion gewinnt an Bedeutung
-  - Gestensteuerung als natürliche, intuitive Form der Bedienung ohne physisches Eingabegerät
-  - Einsatzfelder: Infotainment im Fahrzeug, Robotik, Medizintechnik (sterile Umgebungen),
-    AR/VR, Industrie (Bedienung mit Handschuhen, verschmutzte Umgebungen) //Quelle 
-  // QUELLE: Übersichtsarbeit Gestenerkennung in der HCI,
-  //         z.B. Rautaray & Agrawal (2015), Vision based hand gesture recognition
-  //         for human computer interaction: a survey, Artificial Intelligence Review
 
 Wie Menschen technische Geräte bedienen, hat sich in den letzten Jahren stark verändert.
 Neben Tastatur, Maus und Touchscreen gibt es immer mehr Bedienkonzepte, bei denen man das
@@ -29,31 +22,20 @@ Auch in der Industrie kann eine Gestensteuerung sinnvoll sein, etwa wenn mit Han
 gearbeitet wird oder die Umgebung stark verschmutzt ist.
 // QUELLE FEHLT noch für Industrie, siehe Hinweis unten
 
-  - Technologischer Wandel in der Gestenerkennung
-  - Früher: spezielle Sensorik nötig (Datenhandschuhe, Tiefenkameras wie Kinect, Leap Motion)
-  - Heute: vortrainierte ML-Modelle erkennen Hände mit handelsüblicher RGB-Kamera in Echtzeit
-  - MediaPipe Hands als frei verfügbares Framework: 21 Hand-Landmarks pro Bild, ohne eigenes Training
-  // QUELLE: Zhang et al. (2020), MediaPipe Hands: On-device Real-time Hand Tracking, arXiv:2006.10214
-  // QUELLE: Lugaresi et al. (2019), MediaPipe: A Framework for Building Perception Pipelines, arXiv:1906.08172
+Ein wesentlicher Grund für die zunehmende Verbreitung gestenbasierter Bedienkonzepte ist der technologische Fortschritt in der Hand- und Gestenerkennung. Während frühe Systeme häufig auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, ermöglichen moderne Verfahren die Erkennung von Handbewegungen bereits mit herkömmlichen RGB-Kameras. Dadurch sinken sowohl die Kosten als auch die technischen Einstiegshürden für entsprechende Anwendungen.
+Gleichzeitig haben sich Verfahren des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle können Hände in Echtzeit erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jedes Anwendungsgebiet ein eigenes Modell trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschine-Interaktion auch auf Standardhardware wie Laptops oder Webcams möglich.
+ // QUELLE: Zhang et al. (2020), MediaPipe Hands: On-device Real-time Hand Tracking, arXiv:2006.10214
+ // QUELLE: Lugaresi et al. (2019), MediaPipe: A Framework for Building Perception Pipelines, arXiv:1906.08172
 
-- Lücke zwischen Erkennung und physischer Aktion
-  - Viele Arbeiten bewerten Gestenerkennung isoliert (Genauigkeit auf Datensätzen)
-  - Bei Steuerung eines realen Systems kommen hinzu: Latenz, Übertragung, Fehlverhalten mit realen Folgen
-  - Zuverlässigkeit unter realen Umgebungsbedingungen (Licht, Abstand, Nutzer) entscheidend für Praxistauglichkeit
-  // QUELLE: Arbeit, die Einfluss von Licht/Hintergrund auf Handerkennung zeigt
-  //         (bei Literaturrecherche Kap. 2 gezielt suchen)
+Trotz erheblicher Fortschritte in der Gestenerkennung besteht weiterhin eine Lücke zwischen der Erkennung einer Geste und der zuverlässigen Steuerung eines realen technischen Systems. Viele Forschungsarbeiten bewerten ihre Verfahren hauptsächlich anhand von Datensätzen und Kennzahlen wie der Erkennungsgenauigkeit. Die praktische Einsetzbarkeit hängt jedoch von zusätzlichen Faktoren ab, die bei einer realen Anwendung auftreten.
+  // QUELLE: Sarowar et al. (2025) Hand Gesture Recognition Systems: A Review of Methods, Datasets, and Emerging Trends
+  //Haroon et al. (2022) Hand Gesture Recognition with Symmetric Pattern under Diverse Illuminated Conditions Using Artificial Neural Network
 
-- Modellfahrzeug als Demonstrator
-  - Kostengünstige, sichere Testplattform für eine vollständige Wirkkette Kamera -> Erkennung -> Funk -> Aktorik
-  - Erkenntnisse übertragbar auf: Fernsteuerung mobiler Roboter, fahrerlose Transportsysteme,
-    assistive Technologien (z.B. Rollstuhlsteuerung für Menschen mit eingeschränkter Motorik)
-  // QUELLE (optional): Beispielarbeit Gestensteuerung mobiler Roboter oder assistiver Systeme
+Zur praktischen Untersuchung der Gestensteuerung wird in dieser Arbeit ein Modellfahrzeug als Demonstrator eingesetzt. Ein solches System ermöglicht die Betrachtung der vollständigen Wirkkette von der Bildaufnahme über die Gestenerkennung und Funkübertragung bis hin zur Ansteuerung der Aktoren. Gleichzeitig bietet ein Modellfahrzeug eine sichere und kostengünstige Testumgebung, da Fehler in der Steuerung keine Gefährdung von Personen oder Sachwerten verursachen.(Übertragbar?)
 
-- Wirtschaftliche und nachhaltige Aspekte
-  - Standardhardware (Webcam/Laptop) und Open-Source-Software statt teurer Spezialsensorik
-  - Weiterverwendung eines vorhandenen RC-Fahrzeugs inkl. Fahrtregler und Servo statt Neukauf
-  - Geringer Materialeinsatz (Budgetrahmen im zweistelligen Euro-Bereich)
-  // keine Quelle nötig (eigene Projektdaten), Verweis auf Materialliste im Anhang
+Ein weiterer Vorteil des gewählten Ansatzes liegt in seiner Wirtschaftlichkeit. Die Gestenerkennung basiert auf einer Webcam sowie einem Standard-Laptop und benötigt keine kostenintensive Hardware. Durch die Verwendung frei verfügbarer Open-Source-Software können zusätzliche Lizenzkosten vermieden werden.
+
+Auch hinsichtlich der Nachhaltigkeit bietet das Projekt Vorteile. Für den Demonstrator wurde ein bereits vorhandenes RC-Fahrzeug weiterverwendet. Komponenten wie Fahrtregler, Servoantrieb und Fahrgestell mussten dadurch nicht neu beschafft werden. Neben der Ressourcenschonung reduziert dies gleichzeitig die Projektkosten erheblich.
 
 - Überleitung
   - Offen ist, wie zuverlässig und schnell eine solche Kette unter wechselnden Bedingungen
