@@ -6,34 +6,31 @@
 
 Wie Menschen technische Geräte bedienen, hat sich in den letzten Jahren stark verändert.
 Neben Tastatur, Maus und Touchscreen gibt es immer mehr Bedienkonzepte, bei denen man das
-Gerät gar nicht mehr berühren muss. Eine Möglichkeit dafür ist die Steuerung über Handgesten.
-Gesten werden im Alltag selbstverständlich genutzt, beispielsweise beim Zeigen oder Winken, ohne dass dieser Kommunikationsvorgang bewusst wahrgenommen wird.
+Gerät gar nicht mehr berühren muss.(Formulierung) Eine Möglichkeit dafür ist die Steuerung über Handgesten.
+Gesten werden im Alltag selbstverständlich genutzt, beispielsweise beim Zeigen oder Winken, ohne dass dieser Kommunikationsvorgang bewusst wahrgenommen wird.(Frage: wie gut kann diese kommunikation von maschinen erkannt werden, kontextualisierung von Geste)
 Dadurch gelten sie als eine natürliche und intuitive Form der Mensch-Maschine-Interaktion #cite(<zotero-item-127>, supplement: [S. 1, S.6]).
 Die möglichen Einsatzbereiche sind entsprechend vielfältig. Im Fahrzeug können zum Beispiel
 Funktionen des Infotainmentsystems per Geste bedient werden. Der Fahrer muss dadurch seltener
 den Blick von der Straße nehmen, um nach einem Knopf zu suchen #cite(<zotero-item-127>, supplement: [S. 25]).//Pickering CA (2005) Gesture recognition driver controls. 
 In der Robotik werden Handbewegungen genutzt, um Roboter zu steuern oder Objekte aus der Ferne zu greifen
-@rautaray2015. Im medizinischen Bereich ist vor allem die berührungslose Bedienung interessant:
+@rautaray2015. Im medizinischen Bereich ist vor allem die berührungslose Bedienung interessant.
 Im Operationssaal können Ärztinnen und Ärzte so zum Beispiel Röntgenbilder durchblättern, ohne
 die sterile Umgebung zu verletzen. //@wachs2008,Grätzel
 Weitere Anwendungen finden sich in Virtual und
-Augmented Reality, wo virtuelle Objekte direkt mit der Hand bewegt werden @rautaray2015.
-Auch in der Industrie kann eine Gestensteuerung sinnvoll sein, etwa wenn mit Handschuhen
-gearbeitet wird oder die Umgebung stark verschmutzt ist.
-// QUELLE FEHLT noch für Industrie, siehe Hinweis unten
+Augmented(Sprache) Reality, wo virtuelle Objekte direkt mit der Hand bewegt werden @rautaray2015.
 
-Ein wesentlicher Grund für die zunehmende Verbreitung gestenbasierter Bedienkonzepte ist der technologische Fortschritt in der Hand- und Gestenerkennung. Während frühe Systeme häufig auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, ermöglichen moderne Verfahren die Erkennung von Handbewegungen bereits mit herkömmlichen RGB-Kameras. Dadurch sinken sowohl die Kosten als auch die technischen Einstiegshürden für entsprechende Anwendungen.
-Gleichzeitig haben sich Verfahren des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle können Hände in Echtzeit erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jedes Anwendungsgebiet ein eigenes Modell trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschine-Interaktion auch auf Standardhardware wie Laptops oder Webcams möglich.
+Ein wesentlicher Grund für die zunehmende Verbreitung gestenbasierter Bedienkonzepte ist der technologische Fortschritt in der Hand- und Gestenerkennung. Während frühe Systeme häufig auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, ermöglichen moderne Verfahren die Erkennung von Handbewegungen bereits mit herkömmlichen RGB-Kameras. Dadurch sinken sowohl die Kosten als auch die technischen Einstiegshürden für entsprechende Anwendungen.(Wirtschaftlichkeit am ende)
+Gleichzeitig haben sich Verfahren des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle können Hände in Echtzeit erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jedes Anwendungsgebiet ein eigenes Modell trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschine-Interaktion auch auf Standardhardware wie Laptops oder Webcams möglich.(Microcontroller direkt erwähen. kamera im microcontroller)
  // QUELLE: Zhang et al. (2020), MediaPipe Hands: On-device Real-time Hand Tracking, arXiv:2006.10214
  // QUELLE: Lugaresi et al. (2019), MediaPipe: A Framework for Building Perception Pipelines, arXiv:1906.08172
 
-Trotz erheblicher Fortschritte in der Gestenerkennung besteht weiterhin eine Lücke zwischen der Erkennung einer Geste und der zuverlässigen Steuerung eines realen technischen Systems. Viele Forschungsarbeiten bewerten ihre Verfahren hauptsächlich anhand von Datensätzen und Kennzahlen wie der Erkennungsgenauigkeit. Die praktische Einsetzbarkeit hängt jedoch von zusätzlichen Faktoren ab, die bei einer realen Anwendung auftreten.
+Trotz erheblicher Fortschritte in der Gestenerkennung besteht weiterhin eine Lücke zwischen der Erkennung einer Geste und der zuverlässigen Steuerung eines realen technischen Systems. Viele Forschungsarbeiten bewerten ihre Verfahren hauptsächlich anhand von Datensätzen und Kennzahlen wie der Erkennungsgenauigkeit. Die praktische Einsetzbarkeit hängt jedoch von zusätzlichen Faktoren ab, die bei einer realen Anwendung auftreten.(wir schließen die Lücke zwischen Erkennung(unter realen bedingungen) und Steuerung, wir testen die gesamte Kette)
   // QUELLE: Sarowar et al. (2025) Hand Gesture Recognition Systems: A Review of Methods, Datasets, and Emerging Trends
   //Haroon et al. (2022) Hand Gesture Recognition with Symmetric Pattern under Diverse Illuminated Conditions Using Artificial Neural Network
-
+//eher in zielsetzung: 
 Zur praktischen Untersuchung der Gestensteuerung wird in dieser Arbeit ein Modellfahrzeug als Demonstrator eingesetzt. Ein solches System ermöglicht die Betrachtung der vollständigen Wirkkette von der Bildaufnahme über die Gestenerkennung und Funkübertragung bis hin zur Ansteuerung der Aktoren. Gleichzeitig bietet ein Modellfahrzeug eine sichere und kostengünstige Testumgebung, da Fehler in der Steuerung keine Gefährdung von Personen oder Sachwerten verursachen.(Übertragbar?)
 
-Ein weiterer Vorteil des gewählten Ansatzes liegt in seiner Wirtschaftlichkeit. Die Gestenerkennung basiert auf einer Webcam sowie einem Standard-Laptop und benötigt keine kostenintensive Hardware. Durch die Verwendung frei verfügbarer Open-Source-Software können zusätzliche Lizenzkosten vermieden werden.
+Ein weiterer Vorteil des gewählten Ansatzes(haben noch kein ansatz) liegt in seiner Wirtschaftlichkeit. Die Gestenerkennung basiert auf einer Webcam sowie einem Standard-Laptop und benötigt keine kostenintensive Hardware.(microcontroller) Durch die Verwendung frei verfügbarer Open-Source-Software können zusätzliche Lizenzkosten vermieden werden.
 
 Auch hinsichtlich der Nachhaltigkeit bietet das Projekt Vorteile. Für den Demonstrator wurde ein bereits vorhandenes RC-Fahrzeug weiterverwendet. Komponenten wie Fahrtregler, Servoantrieb und Fahrgestell mussten dadurch nicht neu beschafft werden. Neben der Ressourcenschonung reduziert dies gleichzeitig die Projektkosten erheblich.
 
@@ -117,6 +114,7 @@ Auch hinsichtlich der Nachhaltigkeit bietet das Projekt Vorteile. Für den Demon
     Übertragung per BLE an Arduino Nano 33 BLE im Fahrzeug
   - Systematische Untersuchung von Zuverlässigkeit und Echtzeitverhalten
     unter verschiedenen Umgebungsbedingungen
+  - Testung, Validierung, Bewertung KI basierte Gestenerkennung unter realen Bedingungen 
 
 - Teilziele
   - Z1: Gestenerkennung mit MediaPipe inkl. Zuordnung zu Steuerbefehlen umsetzen (A)
@@ -146,6 +144,7 @@ Auch hinsichtlich der Nachhaltigkeit bietet das Projekt Vorteile. Für den Demon
   - Nichtfunktional (Zielwerte als Vorschlag, im Team festlegen und begründen)
     - NF1: Erkennungsgenauigkeit ≥ 90 % unter Normalbedingungen
     - NF2: Ende-zu-Ende-Latenz (Geste -> Fahrzeugreaktion) ≤ 200–300 ms
+    - NF3: Bewertungskonzept:
     // QUELLE: Nielsen (1993) bzw. Miller (1968), Wahrnehmungsgrenzen aus 1.2
     - NF3: Bildverarbeitung mit mind. 15–20 fps auf dem Laptop
   - Sicherheit
@@ -155,12 +154,9 @@ Auch hinsichtlich der Nachhaltigkeit bietet das Projekt Vorteile. Für den Demon
   -> evtl. Anforderungen als Tabelle (ID, Beschreibung, Zielwert, Prüfung in Kap. 4)
 
 - Abgrenzung (was die Arbeit bewusst nicht leistet)
-  - Kein eigenes Training eines Erkennungsmodells, MediaPipe wird als vortrainiertes Modell genutzt
-  - Begrenzte Anzahl statischer Gesten, keine dynamischen Gestenfolgen
-  - Keine Ausführung der Erkennung auf dem Mikrocontroller
-  - Tests nur in Innenräumen, begrenzte Zahl an Probanden
+  - Begrenzte Anzahl statischer Gesten --> Rahmen 
   - Keine normgerechte Not-Aus-Funktion, sondern softwarebasiertes Stoppkonzept
-  - Kein Umbau der Leistungselektronik, Nutzung des vorhandenen Fahrtreglers
+  - Kein Umbau der Leistungselektronik, Nutzung des vorhandenen Fahrtreglers(wirtschaftlichkeit)
 
 
 == Forschungsfragen
