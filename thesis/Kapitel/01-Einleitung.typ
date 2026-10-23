@@ -13,11 +13,13 @@ Die möglichen Einsatzbereiche sind entsprechend vielfältig. Im Fahrzeug könne
 Funktionen des Infotainmentsystems per Geste bedient werden. Der Fahrer muss dadurch seltener
 den Blick von der Straße nehmen, um nach einem Knopf zu suchen #cite(<zotero-item-127>, supplement: [S. 25]).//Pickering CA (2005) Gesture recognition driver controls. 
 In der Robotik werden Handbewegungen genutzt, um Roboter zu steuern oder Objekte aus der Ferne zu greifen
-@rautaray2015. Im medizinischen Bereich ist vor allem die berührungslose Bedienung interessant.
+//@rautaray2015. 
+Im medizinischen Bereich ist vor allem die berührungslose Bedienung interessant.
 Im Operationssaal können Ärztinnen und Ärzte so zum Beispiel Röntgenbilder durchblättern, ohne
 die sterile Umgebung zu verletzen. //@wachs2008,Grätzel
 Weitere Anwendungen finden sich in Virtual und
-Augmented(Sprache) Reality, wo virtuelle Objekte direkt mit der Hand bewegt werden @rautaray2015.
+Augmented(Sprache) Reality, wo virtuelle Objekte direkt mit der Hand bewegt werden 
+//@rautaray2015.
 
 Ein wesentlicher Grund für die zunehmende Verbreitung gestenbasierter Bedienkonzepte ist der technologische Fortschritt in der Hand- und Gestenerkennung. Während frühe Systeme häufig auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, ermöglichen moderne Verfahren die Erkennung von Handbewegungen bereits mit herkömmlichen RGB-Kameras. Dadurch sinken sowohl die Kosten als auch die technischen Einstiegshürden für entsprechende Anwendungen.(Wirtschaftlichkeit am ende)
 Gleichzeitig haben sich Verfahren des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle können Hände in Echtzeit erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jedes Anwendungsgebiet ein eigenes Modell trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschine-Interaktion auch auf Standardhardware wie Laptops oder Webcams möglich.(Microcontroller direkt erwähen. kamera im microcontroller)
@@ -202,7 +204,7 @@ Auch hinsichtlich der Nachhaltigkeit bietet das Projekt Vorteile. Für den Demon
 Geste → Webcam → MediaPipe → Gestenklassifikation → [Befehl + Zeitstempel] → BLE → Arduino → ESC/Servo → Bewegung
 |——————————————— Teilfrage A ———————————————|        Schnittstelle          |——————— Teilfrage B ———————|
 
-#figure(
+//#figure(
   {
     set text(size: 9pt)
     diagram(
@@ -268,7 +270,7 @@ Copy code
   - Kap. 4 Ergebnisse: Messergebnisse zu Teilfrage A und B, Prüfung der Anforderungen aus 1.3
   - Kap. 5 Fazit: Beantwortung der Forschungsfragen, kritische Reflexion,
     Wirtschaftlichkeit und Nachhaltigkeit, Ausblick
-  -> Verweis auf Wirkkette (@wirkkette): Kapitel folgen der Kette von der Geste zur Bewegung
+  -> Verweis auf Wirkkette (wirkkette): Kapitel folgen der Kette von der Geste zur Bewegung
 
 - Grundprinzip der Aufteilung
   - Arbeit im Zweierteam, Aufteilung entlang der Wirkkette
