@@ -4,41 +4,19 @@
 
 == Motivation
 
-Wie Menschen technische Geräte bedienen, hat sich in den letzten Jahren stark verändert.
-Neben Tastatur, Maus und Touchscreen gibt es immer mehr Bedienkonzepte, bei denen man das
-Gerät gar nicht mehr berühren muss.(Formulierung) Eine Möglichkeit dafür ist die Steuerung über Handgesten.
-Gesten werden im Alltag selbstverständlich genutzt, beispielsweise beim Zeigen oder Winken, ohne dass dieser Kommunikationsvorgang bewusst wahrgenommen wird.(Frage: wie gut kann diese kommunikation von maschinen erkannt werden, kontextualisierung von Geste)
-Dadurch gelten sie als eine natürliche und intuitive Form der Mensch-Maschine-Interaktion #cite(<zotero-item-127>, supplement: [S. 1, S.6]).
-Die möglichen Einsatzbereiche sind entsprechend vielfältig. Im Fahrzeug können zum Beispiel
-Funktionen des Infotainmentsystems per Geste bedient werden. Der Fahrer muss dadurch seltener
-den Blick von der Straße nehmen, um nach einem Knopf zu suchen #cite(<zotero-item-127>, supplement: [S. 25]).//Pickering CA (2005) Gesture recognition driver controls. 
-In der Robotik werden Handbewegungen genutzt, um Roboter zu steuern oder Objekte aus der Ferne zu greifen
-//@rautaray2015. 
-Im medizinischen Bereich ist vor allem die berührungslose Bedienung interessant.
-Im Operationssaal können Ärztinnen und Ärzte so zum Beispiel Röntgenbilder durchblättern, ohne
-die sterile Umgebung zu verletzen. //@wachs2008,Grätzel
-Weitere Anwendungen finden sich in Virtual und
-Augmented(Sprache) Reality, wo virtuelle Objekte direkt mit der Hand bewegt werden 
-//@rautaray2015.
+Die Interaktion zwischen Mensch und Maschine hat sich in den vergangenen Jahren kontinuierlich weiterentwickelt. Neben klassischen Eingabegeräten wie Tastatur, Maus oder Touchscreen gewinnen insbesondere berührungslose Bedienkonzepte zunehmend an Bedeutung. Eine Möglichkeit hierfür stellt die Steuerung durch Handgesten dar.
 
-Ein wesentlicher Grund für die zunehmende Verbreitung gestenbasierter Bedienkonzepte ist der technologische Fortschritt in der Hand- und Gestenerkennung. Während frühe Systeme häufig auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, ermöglichen moderne Verfahren die Erkennung von Handbewegungen bereits mit herkömmlichen RGB-Kameras. Dadurch sinken sowohl die Kosten als auch die technischen Einstiegshürden für entsprechende Anwendungen.(Wirtschaftlichkeit am ende)
-Gleichzeitig haben sich Verfahren des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle können Hände in Echtzeit erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jedes Anwendungsgebiet ein eigenes Modell trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschine-Interaktion auch auf Standardhardware wie Laptops oder Webcams möglich.(Microcontroller direkt erwähen. kamera im microcontroller)
- // QUELLE: Zhang et al. (2020), MediaPipe Hands: On-device Real-time Hand Tracking, arXiv:2006.10214
- // QUELLE: Lugaresi et al. (2019), MediaPipe: A Framework for Building Perception Pipelines, arXiv:1906.08172
+Gesten sind ein wesentlicher Bestandteil der zwischenmenschlichen Kommunikation und werden im Alltag beispielsweise beim Zeigen oder Winken oftmals unbewusst eingesetzt. Die Bedeutung solcher Handbewegungen wird von Menschen in der Regel intuitiv und unter Berücksichtigung des jeweiligen Kontexts erfasst. Für technische Systeme stellt dagegen nicht nur die Erkennung der Geste selbst, sondern auch deren Interpretation im Anwendungskontext eine Herausforderung dar. Gleichzeitig eröffnet die technische Erfassung von Handgesten die Möglichkeit, natürliche Formen der menschlichen Kommunikation für die Interaktion mit Maschinen nutzbar zu machen. Dadurch gelten Handgesten als eine natürliche und intuitive Form der Mensch-Maschine-Interaktion #cite(...).
 
-Trotz erheblicher Fortschritte in der Gestenerkennung besteht weiterhin eine Lücke zwischen der Erkennung einer Geste und der zuverlässigen Steuerung eines realen technischen Systems. Viele Forschungsarbeiten bewerten ihre Verfahren hauptsächlich anhand von Datensätzen und Kennzahlen wie der Erkennungsgenauigkeit. Die praktische Einsetzbarkeit hängt jedoch von zusätzlichen Faktoren ab, die bei einer realen Anwendung auftreten.(wir schließen die Lücke zwischen Erkennung(unter realen bedingungen) und Steuerung, wir testen die gesamte Kette)
-  // QUELLE: Sarowar et al. (2025) Hand Gesture Recognition Systems: A Review of Methods, Datasets, and Emerging Trends
-  //Haroon et al. (2022) Hand Gesture Recognition with Symmetric Pattern under Diverse Illuminated Conditions Using Artificial Neural Network
-//eher in zielsetzung: 
-Zur praktischen Untersuchung der Gestensteuerung wird in dieser Arbeit ein Modellfahrzeug als Demonstrator eingesetzt. Ein solches System ermöglicht die Betrachtung der vollständigen Wirkkette von der Bildaufnahme über die Gestenerkennung und Funkübertragung bis hin zur Ansteuerung der Aktoren. Gleichzeitig bietet ein Modellfahrzeug eine sichere und kostengünstige Testumgebung, da Fehler in der Steuerung keine Gefährdung von Personen oder Sachwerten verursachen.(Übertragbar?)
+Die möglichen Einsatzbereiche sind entsprechend vielfältig. Im Fahrzeug können beispielsweise Funktionen des Infotainmentsystems per Geste bedient werden. Der Fahrer muss dadurch seltener den Blick von der Straße nehmen, um nach einem Bedienelement zu suchen #cite(...). In der Robotik ermöglichen Handgesten die Steuerung von Robotern sowie die Fernmanipulation von Objekten. Im medizinischen Umfeld bietet insbesondere die berührungslose Bedienung Vorteile. Im Operationssaal können Ärztinnen und Ärzte beispielsweise Bilddaten betrachten oder durchblättern, ohne die sterile Umgebung zu beeinträchtigen. Auch in der virtuellen und erweiterten Realität werden Handgesten eingesetzt, um virtuelle Objekte direkt und intuitiv zu steuern.
 
-Ein weiterer Vorteil des gewählten Ansatzes(haben noch kein ansatz) liegt in seiner Wirtschaftlichkeit. Die Gestenerkennung basiert auf einer Webcam sowie einem Standard-Laptop und benötigt keine kostenintensive Hardware.(microcontroller) Durch die Verwendung frei verfügbarer Open-Source-Software können zusätzliche Lizenzkosten vermieden werden.
+Ein wesentlicher Grund für die zunehmende Verbreitung gestenbasierter Bedienkonzepte ist der technologische Fortschritt in der Hand- und Gestenerkennung. Während frühe Systeme häufig auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, ermöglichen moderne Verfahren die Erkennung von Handbewegungen bereits mit herkömmlichen RGB-Kameras.
 
-Auch hinsichtlich der Nachhaltigkeit bietet das Projekt Vorteile. Für den Demonstrator wurde ein bereits vorhandenes RC-Fahrzeug weiterverwendet. Komponenten wie Fahrtregler, Servoantrieb und Fahrgestell mussten dadurch nicht neu beschafft werden. Neben der Ressourcenschonung reduziert dies gleichzeitig die Projektkosten erheblich.
+Gleichzeitig haben sich Verfahren des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle können Hände in Echtzeit erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jedes Anwendungsgebiet ein eigenes Modell trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschine-Interaktion auf kostengünstiger Standardhardware möglich. Neben PCs und Laptops können entsprechende Verfahren heute auch auf eingebetteten Systemen mit integrierter Kamera eingesetzt werden.
 
-- Überleitung
-  - Offen ist, wie zuverlässig und schnell eine solche Kette unter wechselnden Bedingungen
-    tatsächlich funktioniert -> Problemstellung (vielleicht den Bezug darauf, dass die Arbeit testen soll, wie sinnvoll und zuverlässig diese Gestenerkennung für die Praxis ist -> Wichitgkeit in der Industrie 4.0)
+Trotz erheblicher Fortschritte in der Gestenerkennung besteht weiterhin eine Diskrepanz zwischen der isolierten Bewertung von Gestenerkennungsverfahren und deren Einsatz in realen technischen Anwendungen. Viele Forschungsarbeiten bewerten ihre Verfahren überwiegend anhand von Datensätzen und Kennzahlen wie der Erkennungsgenauigkeit. Für die praktische Nutzung sind jedoch weitere Faktoren relevant, darunter wechselnde Umgebungsbedingungen, die Robustheit der Erkennung, Reaktionszeiten sowie die Zuverlässigkeit der anschließenden Systemreaktion.
+
+Insbesondere im Umfeld von Industrie 4.0 und zunehmender Mensch-Maschine-Interaktion gewinnen robuste und intuitive Bedienkonzepte an Bedeutung. Für einen praktischen Einsatz ist daher entscheidend, ob eine gestenbasierte Steuerung nicht nur unter idealen Laborbedingungen, sondern auch unter realen Einsatzbedingungen zuverlässig funktioniert.
 
 == Problemstellung
 
