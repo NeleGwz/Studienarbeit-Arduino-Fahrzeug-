@@ -1,6 +1,6 @@
 = Konzeption und Methode
 == Systemkonzept
-=== Systemarchitektur
+=== Systemarchitektur (Nele)
 -> Gesamtsystem mit zwei Ardunio Nano 33 BLE Sense
 -> Kameraeinheit
 -> Fahrzeugsteuerung
@@ -17,14 +17,14 @@
 -> Sender- und Empfänger
 -> Übertragene Daten
 
-== Konzept der Gestenerkennung
+== Konzept der Gestenerkennung (Audrey)
 -> Auswahl der Varianten
 -> Auswahl der Gesten und Zuordnung von Gesten zu Fahrbefehlen
 -> Datenerfassung
 -> TinyML-Ansatz
 -> Klassifikation auf dem Ardunio
 
-== Sicherheitskonzept
+== Sicherheitskonzept (Nele)
 -> Not-Aus-Taster
 -> Stopp bei Kommunikationsverlust (2.Instanzen -> Ardunio Auto + Ardunio Kamera)
 -> Bremsen und Neutrale Motorstellung
@@ -33,7 +33,7 @@
 == Testkonzept
 -> Strukturierung in die beiden Forschungsfragen
 
-== Testkonzept zur Forschungsfrage 1
+== Testkonzept zur Forschungsfrage 1 (Audrey)
 Ziel: Bewertung der Gestenerkennung
 Testkriterien: 
 - Erkennungsgenauigkeit
@@ -43,7 +43,7 @@ Testkriterien:
 - Einfluss unterschiedlicher Benutzer 
 - etc.
 
-== Testkonzept zur Forschungsfrage 2 
+== Testkonzept zur Forschungsfrage 2 (Nele)
 Ziel: Bewertung der Fahrzeugsteuerung
 Testkriterien: 
 - Reaktionszeit
@@ -60,6 +60,8 @@ Testszenarien:
 5. Stopp
 6. Not-Aus während der Fahrt
 7. Kleiner Parkour mit verschiedenen Verhalten / Befehlen
+
+= Methode (iterativen Prototyping-Ansatz in Anlehnung an den PDCA-Zyklus) (Audrey)
 
 
 
