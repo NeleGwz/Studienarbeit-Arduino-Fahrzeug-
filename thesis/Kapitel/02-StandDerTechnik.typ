@@ -2,7 +2,7 @@
 
 Hier folgt der technische Hintergrund und der aktuelle Stand der Forschung.
 
-== Embededded Systems
+== Embededded Systems (Audrey)
 
 -> hier eine allgemeine Erklärung und Einordung von Embedded Systems
 
@@ -14,7 +14,7 @@ Hier folgt der technische Hintergrund und der aktuelle Stand der Forschung.
 
 -> Echtzeitanwendungen, Bedeutung für autonome und ferngesteuerte Systeme
 
-== Gestenerkennung
+== Gestenerkennung (Audrey)
 
 -> Begriff, Funktionsweise
 
@@ -26,7 +26,7 @@ Hier folgt der technische Hintergrund und der aktuelle Stand der Forschung.
 
 -> Varianten der Gestenerkennug
 
-== Künstliche Intelligenz 
+== Künstliche Intelligenz (Nele)
 
 -> Unterschied KI, Deep Learning und Maschinelles Lernen (Grafik von groß nach klein)
 
@@ -38,11 +38,11 @@ Hier folgt der technische Hintergrund und der aktuelle Stand der Forschung.
 
 -> Grundlage neuronale Netze, Bildmerkmalsextraktion, Klassifikationen von Gesten
 
-== OV7675-Kamera
+== OV7675-Kamera (Audrey)
 
 -> Funktion, Bildaufnahme, Auflösung, Bilddaten, Anbindung
 
-== Bluetooth Low Energy 
+== Bluetooth Low Energy (Nele)
 
 -> Grundlagen, Prinzip (Client-Server-Prinzip), Unterschied zum normalen Bluetooth
 
@@ -54,7 +54,7 @@ Hier folgt der technische Hintergrund und der aktuelle Stand der Forschung.
 
 -> Echtezeit, Störungen, Reichweite (Werte aus Studien / Datenblatt)
 
-== Aktorik eines Modellfahrzeugs
+== Aktorik eines Modellfahrzeugs (Nele)
 
 -> Allgemeiner Aufbau 
 
@@ -70,6 +70,3 @@ Hier folgt der technische Hintergrund und der aktuelle Stand der Forschung.
 
 -> Grundprinzip, Umsetzung elektrischer Signale (Spannung), Genauigkeit von Geschwidgkeit (kleine Geschwindgkeit)
 
-== Sicherheitskonzepte
-
--> Not-Aus, Verbindungsverlust, (Speicherung von Bilddaten (Datenschutz)
