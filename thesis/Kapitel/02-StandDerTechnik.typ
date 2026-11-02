@@ -62,9 +62,9 @@ Auch im Rahmen der vorliegenden Arbeit übernimmt ein Mikrocontroller diese Funk
 -> Zuordnung einer Handhaltung zu einem Steuerbefehl
 -> Beispiel aus dem Projekt
 
-== Künstliche Intelligenz (Nele)
+=== Künstliche Intelligenz
 
--> Unterschied KI, Deep Learning und Maschinelles Lernen (Grafik von groß nach klein)
+-> Unterschied KI, Deep Learning und Maschinelles Lernen -> Zusammenhang
 
 === Tiny Maschine Learning
 
@@ -90,8 +90,19 @@ Auch im Rahmen der vorliegenden Arbeit übernimmt ein Mikrocontroller diese Funk
 - Bedeutung für die Gestensteuerung
 
 == Bluetooth Low Energy (Nele)
+Bluetooth Low Energy (BLE) ist eine Betriebsart des Bluetooth-Standards, die insbesondere für eine energieeffiziente drahtlose Kommunikation entwickelt wurde. Die Funkkommunikation erfolgt im 2,4-GHz-Frequenzbereich. Im Gegensatz zu der Betriebsart des Bluetooth Classic ist BLE insbesondere auf Anwendungen ausgelegt, bei denen vergleichsweise kleine Datenmengen übertragen wird und ein geringer Energieverbrauch von Bedeutung ist. Dadurch eignet sich die Technologie beispielsweise für Sensoren und eingebettete Systeme. 
 
--> Grundlagen, Prinzip (Client-Server-Prinzip), Unterschied zum normalen Bluetooth
+=== Grundprinzip von Bluetooth Low Energy 
+Das grundlegende Prinzip von BLE besteht darin, Daten nur dann über Funk zu übertragen, wenn es notwendig ist. Im Gegensatz zu Kommunikationssystemen, die dauerhaft aktiv sind, kann ein BLE-Gerät den Großteil seiner Zeit in einem energiesparenden Ruhezustand verbringen. Wenn Daten übertragen werden müssen, aktiviert es kurzzeitig seinen Funkteil, sendet oder empfängt die benötigten Informationen und wechselt anschließend wieder in den Energiesparmodus.
+
+Die Kommunikation zwischen BLE-Geräten kann auf unterschiedliche Weise erfolgen. Eine Möglichkeit ist das sogenannte Advertising. Dabei sendet ein Gerät kurze Funkpakete aus, um seine Anwesenheit oder bestimmte Informationen bekannt zu machen. Andere Geräte können diese Pakete empfangen, ohne dass zuvor eine Verbindung aufgebaut werden muss. Soll ein umfangreicherer oder gezielter Datenaustausch stattfinden, können die Geräte eine Verbindung herstellen. Häufig übernimmt dabei ein zentrales Gerät, beispielsweise ein Smartphone, die Rolle des Central, während ein Sensor als Peripheral fungiert.
+
+Für den Datenaustausch über eine Verbindung verwendet BLE häufig das Generic Attribute Profile (GATT). Dabei werden Informationen in sogenannten Services und Characteristics organisiert. Ein Service beschreibt eine bestimmte Funktion eines Geräts, während eine Characteristic einen konkreten Datenwert oder eine Information enthält. Bei zwei verbundenen Arduino-Nano-Boards könnte beispielsweise ein Board einen Wert, etwa eine Zahl oder einen Steuerbefehl, über eine Characteristic bereitstellen. Das andere Board kann diesen Wert auslesen oder sich über Änderungen benachrichtigen lassen. Auf diese Weise können die beiden Mikrocontroller Informationen austauschen, ohne direkt über Kabel miteinander verbunden zu sein.
+
+BLE arbeitet im lizenzfreien 2,4-GHz-ISM-Frequenzband. Durch kurze Übertragungszeiten, kleine Datenpakete und individuell einstellbare Kommunikationsintervalle lässt sich der Energieverbrauch reduzieren. Wie viel Energie tatsächlich benötigt wird, hängt unter anderem von der Häufigkeit der Übertragungen, der Sendeleistung und der verwendeten Hardware ab.
+
+=== Kommunikationsmodell von BLE
+=== GATT, Services und Characteristics
 
 === Datenübertragung zwischen zwei Ardunio Nano 33 BLE Sense
 

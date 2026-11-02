@@ -45,6 +45,6 @@
 
 #include "../Kapitel/01-Einleitung.typ"
 #include "../Kapitel/02-StandDerTechnik.typ"
-#include "../Kapitel/03-MethodeUndUmsetzung.typ"
-#include "../Kapitel/04-Ergebnisse.typ"
-#include "../Kapitel/05-Fazit.typ"
+#include "../Kapitel/04-Umsetzung.typ"
+#include "../Kapitel/05-Ergebnisse.typ"
+#include "../Kapitel/06-Fazit.typ"
