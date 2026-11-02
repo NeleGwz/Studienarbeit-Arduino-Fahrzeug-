@@ -35,6 +35,15 @@ Daraus ergibt sich die Notwendigkeit, die Leistungsfähigkeit einer solchen Gesa
 
 
 == Zielsetzung und Anforderungen
+Ziel dieser Projektarbeit ist die Entwicklung und Bewertung eines Demonstrators zur kamerabasierten Gestensteuerung eines RC-Modellfahrzeugs. Als Versuchsplattform dient ein Tamiya Mad Bull 2WD Buggy, dessen Fahr- und Lenkbewegungen durch zuvor definierte Handgesten gesteuert werden sollen.
+
+Die Erkennung der Gesten erfolgt mithilfe von der Kamera OV7675 und einem Ardunio Nano 33 BLE aus dem Tiny Machine Lerning Kit von Ardunio. Eine erkannte Gesten wird dabei in die festgelegten Steuerbefehle wie Vorwärts, Links, Rechts und Stopp zugeordnet und über Bluetooth Low Energy (BLE) an einen Arduino Nano 33 BLE im Fahrzeug übertragen. Der Arduino verarbeitet die empfangenen Steuerbefehle und steuert damit den Fahrtregler des Motors sowie das Lenkservo an. Dadurch werden die entsprechenden Fahr- und Lenkbewegungen ausgeführt.
+
+Neben der technischen Umsetzung steht insbesondere die systematische Untersuchung der Zuverlässigkeit und des Echtzeitverhaltens des Gesamtsystems im Mittelpunkt. Hierzu wird die Gestenerkennung unter unterschiedlichen Umgebungsbedingungen untersucht. Insbesondere werden der Einfluss von Lichtverhältnissen, Abstand zur Kamera und unterschiedlichen Nutzern auf die Erkennungsgenauigkeit betrachtet. Ergänzend werden die Ende-zu-Ende-Latenz zwischen Geste und Fahrzeugreaktion sowie die zuverlässige Übertragung und Umsetzung der Steuerbefehle analysiert.
+
+Ein weiterer Schwerpunkt liegt auf der sicheren Reaktion des Demonstrators auf ungültige oder ausbleibende Steuerinformationen. Bei fehlender Hand, einer nicht eindeutig erkannten Geste oder einem Verbindungsverlust soll das Fahrzeug in einen definierten Stoppzustand übergehen. Ergänzend werden eine softwareseitige Geschwindigkeitsbegrenzung sowie eine Möglichkeit zur manuellen Fernabschaltung vorgesehen.
+
+Abschließend wird das entwickelte Gesamtsystem unter realitätsnahen Bedingungen getestet, validiert und bewertet. Dafür wird ein umfangreiches Testkonzept verwendet, um alle Aspekte zu betrachten. Auf Grundlage der Ergebnisse sollen die Leistungsfähigkeit und Grenzen der KI-basierten Gestensteuerung aufgezeigt und mögliche Einsatzgrenzen des gewählten Ansatzes abgeleitet werden.
 
 - Hauptziel
   - Entwicklung und Bewertung eines Demonstrators zur kamerabasierten Gestensteuerung
