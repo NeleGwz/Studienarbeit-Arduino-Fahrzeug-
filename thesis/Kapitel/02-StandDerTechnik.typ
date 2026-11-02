@@ -78,16 +78,20 @@ Auch im Rahmen der vorliegenden Arbeit übernimmt ein Mikrocontroller diese Funk
 
 === Aufbau und Funktionsweise
 
-- CMOS-Bildsensor
-- Bildaufnahme
-- Digitale Bilddaten
-- Relevante technische Kenndaten
+Die OV7675 ist ein CMOS-Bildsensor zur digitalen Bildaufnahme. Sie erfasst das von der Umgebung einfallende Licht und wandelt dieses in digitale Bilddaten um. Die Kamera unterstützt eine maximale Auflösung von VGA (640 × 480 Pixel) und kann Bilder mit einer Bildrate von bis zu 30 Bildern pro Sekunde erfassen. Die aufgenommenen Bilddaten werden über eine digitale Schnittstelle zur weiteren Verarbeitung bereitgestellt. 
+
+Neben der eigentlichen Bilderfassung verfügt die OV7675 über integrierte Funktionen zur Bildaufbereitung. Dazu gehören unter anderem eine automatische Belichtungsregelung, ein automatischer Weißabgleich sowie Verfahren zur Rauschreduzierung. Dadurch können auch bei unterschiedlichen Umgebungsbedingungen verwertbare Bilddaten erzeugt werden.
+
+Aufgrund ihrer kompakten Bauweise, ihres geringen Energiebedarfs und der Unterstützung verschiedener Bildformate wird die OV7675 in Anwendungen wie Webcams, Notebooks und mobilen Geräten eingesetzt. 
 
 === Einsatz im Projekt
 
-- Handgesten erfassen
-- Daten an das Erkennungssystem liefern
-- Bedeutung für die Gestensteuerung
+Im Rahmen dieser Arbeit dient die OV7675 als Bildsensor zur Erfassung der vom Nutzer ausgeführten Handgesten. Die Kamera bildet damit den ersten Schritt der Steuerungskette und stellt die für die Gestenerkennung benötigten Bilddaten bereit.
+
+Da die verwendeten Gesten auf visuellen Informationen basieren, hat die Qualität der aufgenommenen Bilder einen direkten Einfluss auf die nachfolgende Hand- und Gestenerkennung. Faktoren wie Beleuchtung, Abstand zur Kamera oder die Position der Hand wirken sich daher unmittelbar auf die Qualität der erfassten Daten aus und können die Erkennungsleistung beeinflussen.
+
+Die Kamera wurde im Rahmen des Projekts nicht gesondert entwickelt oder modifiziert, sondern als Bestandteil der eingesetzten Hardwareplattform verwendet. Ihr Zweck besteht ausschließlich darin, die Bilddaten für die anschließende Verarbeitung durch das Gestenerkennungssystem bereitzustellen.
+
 
 == Bluetooth Low Energy (Nele)
 Bluetooth Low Energy (BLE) ist eine Betriebsart des Bluetooth-Standards, die insbesondere für eine energieeffiziente drahtlose Kommunikation entwickelt wurde. Die Funkkommunikation erfolgt im 2,4-GHz-Frequenzbereich. Im Gegensatz zu der Betriebsart des Bluetooth Classic ist BLE insbesondere auf Anwendungen ausgelegt, bei denen vergleichsweise kleine Datenmengen übertragen wird und ein geringer Energieverbrauch von Bedeutung ist. Dadurch eignet sich die Technologie beispielsweise für Sensoren und eingebettete Systeme. 
