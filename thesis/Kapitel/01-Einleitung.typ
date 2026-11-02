@@ -4,85 +4,34 @@
 
 == Motivation
 
-Die Interaktion zwischen Mensch und Maschine hat sich in den vergangenen Jahren kontinuierlich weiterentwickelt. Während technische Systeme lange Zeit hauptsächlich über klassische Eingabegeräte wie Tastaturen, Mäuse oder Touchscreens bedient wurden, gewinnen zunehmend natürliche und intuitive Bedienkonzepte an Bedeutung. Insbesondere berührungslose Interaktionsformen bieten die Möglichkeit, die Kommunikation zwischen Mensch und Maschine effizienter und komfortabler zu gestalten.
+Die Interaktion zwischen Mensch und Maschine hat sich in den vergangenen Jahren kontinuierlich weiterentwickelt. Während technische Systeme lange Zeit hauptsächlich über klassische Eingabegeräte wie Tastaturen, Mäuse oder Touchscreens bedient wurden, gewinnen zunehmend natürliche und intuitive Bedienkonzepte an Bedeutung. Insbesondere berührungslose Interaktionsformen ermöglichen eine intuitive Bedienung technischer Systeme, ohne dass physische Eingabegeräte verwendet werden müssen.
 
-Eine vielversprechende Form der berührungslosen Interaktion stellt die Steuerung durch Handgesten dar. Gesten sind ein wesentlicher Bestandteil der menschlichen Kommunikation und werden im Alltag häufig unbewusst eingesetzt, beispielsweise beim Zeigen, Winken oder Signalisieren von Bewegungsrichtungen. Menschen können die Bedeutung solcher Gesten meist intuitiv und unter Berücksichtigung des jeweiligen Kontexts interpretieren. Für technische Systeme stellt dagegen nicht nur die Erkennung der Geste selbst, sondern auch deren Interpretation im Anwendungskontext eine Herausforderung dar. Trotzdem ermöglicht die technische Erkennung und Verarbeitung von Handgesten, die natürliche Form der Kommunikation auch für die Interaktion mit Maschinen nutzbar zu machen. Dadurch gelten Handgesten als eine natürliche und intuitive Form der Mensch-Maschine-Interaktion.
+Eine vielversprechende Form der berührungslosen Interaktion stellt die Steuerung durch Handgesten dar. Gesten sind ein wesentlicher Bestandteil der menschlichen Kommunikation und werden im Alltag häufig unbewusst eingesetzt, beispielsweise beim Zeigen, Winken oder Signalisieren von Bewegungsrichtungen. Menschen können die Bedeutung solcher Gesten meist intuitiv und unter Berücksichtigung des jeweiligen Kontexts interpretieren. Für technische Systeme stellt dagegen nicht nur die Erkennung der Geste selbst, sondern auch deren Interpretation im Anwendungskontext eine Herausforderung dar. Gleichzeitig ermöglicht die technische Erkennung und Verarbeitung von Handgesten, die natürliche Form der Kommunikation auch für die Interaktion mit Maschinen nutzbar zu machen. Dadurch gelten Handgesten als eine natürliche und intuitive Form der Mensch-Maschine-Interaktion.
 
 Die Anwendungsgebiete gestenbasierter Bedienkonzepte sind vielfältig. Im Fahrzeugbereich können beispielsweise Funktionen des Infotainmentsystems durch Handbewegungen gesteuert werden, wodurch die Ablenkung des Fahrers reduziert werden kann. In der Robotik dienen Gesten zur Steuerung von Robotersystemen oder zur Fernmanipulation von Objekten. Auch im medizinischen Umfeld bieten berührungslose Bedienkonzepte Vorteile, da Informationen aufgerufen oder gesteuert werden können, ohne sterile Arbeitsbereiche zu beeinträchtigen. Darüber hinaus werden Handgesten zunehmend in Anwendungen der virtuellen und erweiterten Realität eingesetzt, um virtuelle Objekte direkt und intuitiv zu steuern.
 
-Die zunehmende Verbreitung solcher Systeme wird maßgeblich durch technologische Fortschritte in der Gestenerkennung ermöglicht. Während frühe Ansätze oftmals auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, können moderne Verfahren Handbewegungen bereits mithilfe herkömmlicher RGB-Kameras erfassen. Gleichzeitig haben sich Methoden des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle ermöglichen heute Hände in Echtzeit zu erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jede Anwendung ein eigenes Modell entwickelt und trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschinen-Interaktion auch auf kostengünstiger Standardhardware und eingebetteten Systemen zunehmend praktikabel.
+Die zunehmende Verbreitung solcher Systeme wird maßgeblich durch technologische Fortschritte in der Gestenerkennung ermöglicht. Während frühe Ansätze oftmals auf spezielle Hardware wie Datenhandschuhe oder Tiefenkameras angewiesen waren, können moderne Verfahren Handbewegungen bereits mithilfe herkömmlicher RGB-Kameras erfassen. Gleichzeitig haben sich Methoden des maschinellen Lernens erheblich weiterentwickelt. Vortrainierte Modelle ermöglichen heute, Hände in Echtzeit zu erkennen und ihre Position mit hoher Genauigkeit bestimmen, ohne dass für jede Anwendung ein eigenes Modell entwickelt und trainiert werden muss. Dadurch wird die Umsetzung gestenbasierter Mensch-Maschine-Interaktion auch auf kostengünstiger Standardhardware und eingebetteten Systemen zunehmend praktikabel.
 
-Trotz dieser Fortschritte in der Gestenerkennung besteht weiterhin eine Diskrepanz bei der Überführung von der isolierten Bewertung der Gestenerkennungsverfahren in reale Anwendungen. Viele Forschungsarbeiten konzentrieren sich auf die Bewertung der Erkennungsgenauigkeit anhand standardisierter Datensätze und Laborbedingungen. Für den praktischen Einsatz sind jedoch weitere Faktoren von Bedeutung. Dazu zählen unter anderem die Robustheit gegenüber wechselnden Lichtverhältnissen, die Zuverlässigkeit der Erkennung, geringe Reaktionszeiten sowie die fehlerfreie Umsetzung erkannter Gesten in konkrete Systemaktionen.
+Trotz der Fortschritte in der Gestenerkennung besteht weiterhin eine Diskrepanz zwischen der Bewertung von Gestenerkennungsverfahren unter Laborbedingungen und ihrem Einsatz in realen Anwendungen. Viele Forschungsarbeiten konzentrieren sich auf die Bewertung der Erkennungsgenauigkeit anhand standardisierter Datensätze und Laborbedingungen. Für den praktischen Einsatz sind jedoch weitere Faktoren von Bedeutung. Dazu zählen unter anderem die Robustheit gegenüber wechselnden Lichtverhältnissen, die Zuverlässigkeit der Erkennung, geringe Reaktionszeiten sowie die fehlerfreie Umsetzung erkannter Gesten in konkrete Systemaktionen.
 
 Vor dem Hintergrund von Industrie 4.0 und der zunehmenden Vernetzung technischer Systeme steigt der Bedarf an intuitiven und flexiblen Bedienkonzepten kontinuierlich. Für einen praktischen Einsatz ist daher entscheidend, ob eine gestenbasierte Steuerung nicht nur unter idealen Laborbedingungen, sondern auch unter realen Einsatzbedingungen zuverlässig funktioniert. Insbesondere auf ressourcenbeschränkter Hardware muss untersucht werden, ob eine zuverlässige und reaktionsschnelle Umsetzung möglich ist.
 
-Aus diesem Grund beschäftigt sich die vorliegende Arbeit mit der Entwicklung und Evaluierung einer gestenbasierten Steuerung für ein Modellfahrzeug auf Basis von Arduino-Mikrocontrollern. Anhand dieses Anwendungsfalls soll untersucht werden, inwieweit eine intuitive und robuste Fahrzeugsteuerung mittels Handgesten auf kostengünstiger Hardware realisiert werden kann und welche Herausforderungen hinsichtlich Erkennungsqualität, Reaktionszeit und Zuverlässigkeit auftreten.
+Vor diesem Hintergrund erscheint die Untersuchung einer gestenbasierten Fahrzeugsteuerung als geeigneter Anwendungsfall, um die Praxistauglichkeit moderner Verfahren der Gestenerkennung zu bewerten.
+
 
 == Problemstellung
 
-- Kontext: Gestensteuerung als verteilte Wirkkette
-  - Kette aus mehreren Teilsystemen: Kamera -> Handerkennung (MediaPipe) -> Gestenklassifikation
-    -> Befehlserzeugung -> Funkübertragung (BLE) -> Mikrocontroller -> Fahrtregler/Servo -> Fahrzeugbewegung
-  - Jedes Glied kann Fehler und Verzögerungen verursachen
-  - Gesamtqualität ergibt sich erst aus dem Zusammenspiel, nicht aus Einzelkomponenten
-  -> evtl. Abbildung der Wirkkette (eigene Darstellung)
-  -> mögliche Schwachstellen in den einzelen Komponenten
+Die Realisierung einer gestenbasierten Fahrzeugsteuerung umfasst deutlich mehr als die reine Erkennung von Handgesten. Vielmehr handelt es sich um eine verteilte Steuerungskette, die aus mehreren aufeinander aufbauenden Teilsystemen besteht. Vom Erfassen der Handbewegung durch eine Kamera über die Handerkennung und Gestenklassifikation bis hin zur drahtlosen Übertragung und der anschließenden Ansteuerung von Fahrantrieb und Lenkung müssen sämtliche Komponenten zuverlässig zusammenarbeiten. Die Qualität des Gesamtsystems ergibt sich dabei aus dem Zusammenspiel aller Komponenten innerhalb der vollständigen Wirkkette.
 
-  - Teilproblem 1: Erkennung unter realen Umgebungsbedingungen (-> Teilforschungsfrage A)
-  - MediaPipe auf großen Datensätzen trainiert, Genauigkeit unter Laborbedingungen angegeben
-  // QUELLE: Zhang et al. (2020), MediaPipe Hands, Angaben zur Genauigkeit
-  - Reale Nutzung weicht davon ab:
-    - Lichtverhältnisse: Dämmerung, Gegenlicht, Kunstlicht, Schatten auf der Hand
-    - Abstand zur Kamera: Hand wird bei großem Abstand klein im Bild, weniger Bildpunkte pro Finger
-    - Unterschiedliche Nutzer: Handgröße, Hautton, Ausführung der Geste, Schmuck/Ärmel
-  // QUELLE: MediaPipe Hands Model Card (Google), enthält Fairness-Auswertung
-  //         über verschiedene Hauttöne und Regionen
-  // QUELLE: Arbeit zum Einfluss von Beleuchtung auf kamerabasierte Handerkennung
-  //         (in Kap. 2 recherchieren)
-  - Unklar, wie stark diese Faktoren die Erkennungsgenauigkeit im konkreten Anwendungsfall beeinflussen
+Jedes Glied dieser Kette kann Verzögerungen verursachen oder Fehlerquellen einbringen. So hängt die Qualität der Gestenerkennung unter anderem von den Umgebungsbedingungen ab. Veränderungen der Beleuchtung, unterschiedliche Abstände zwischen Nutzer und Kamera sowie Unterschiede in der Ausführung von Gesten können die Erkennungsleistung beeinflussen. Obwohl moderne Verfahren wie MediaPipe auf umfangreichen Datensätzen trainiert wurden und unter definierten Bedingungen eine hohe Genauigkeit erreichen, ist nicht unmittelbar ersichtlich, wie zuverlässig diese Verfahren im konkreten Anwendungsfall einer gestenbasierten Fahrzeugsteuerung arbeiten.
 
-  - Teilproblem 2: Umsetzung in Fahrbefehle in Echtzeit (-> Teilforschungsfrage B)
-  - Steuerung eines bewegten Systems erfordert geringe Latenz
-  - Mensch nimmt Verzögerungen ab ca. 100 ms als spürbar wahr, ab ca. 1 s bricht der Bedienfluss
-  // QUELLE: Miller (1968), Response time in man-computer conversational transactions
-  // QUELLE: Nielsen (1993), Usability Engineering (Grenzwerte 0,1 s / 1 s / 10 s)
-  - Latenz setzt sich aus vielen Anteilen zusammen:
-    - Bildaufnahme (bei 30 fps ca. 33 ms pro Bild)
-    - Verarbeitung MediaPipe und Gestenlogik auf dem Laptop
-    - BLE-Übertragung, abhängig vom Verbindungsintervall
-    // QUELLE: Bluetooth Core Specification (Connection Interval 7,5 ms bis 4 s)
-    - Signalerzeugung Arduino (Servo-/ESC-Signal mit 20 ms Periode)
-    - Mechanische Trägheit von Servo und Antrieb (Servo C 507: 0,17 s / 40°)
-    // QUELLE: Datenblatt Graupner C 507
-  - Anteile und Gesamtlatenz im Vorfeld nicht bekannt, Engpass unklar
-  - Zuverlässigkeit der Funkverbindung: Störungen im 2,4-GHz-Band (WLAN), Verbindungsabbrüche
-  // QUELLE: Literatur zur Koexistenz BLE/WLAN im 2,4-GHz-Band
+Neben der Erkennungsgenauigkeit stellt auch die Reaktionsfähigkeit des Gesamtsystems eine zentrale Herausforderung dar. Zwischen dem Ausführen einer Geste und der daraus resultierenden Fahrzeugbewegung durchläuft ein Steuerbefehl mehrere Verarbeitungsschritte. Dazu zählen die Bildaufnahme, die Auswertung durch das Gestenerkennungssystem, die Erzeugung des Steuerbefehls, die drahtlose Übertragung mittels Bluetooth Low Energy sowie die Verarbeitung durch den Mikrocontroller und die anschließende Ansteuerung der Aktoren. Die dabei entstehenden Verzögerungen addieren sich zu einer Gesamtlatenz, deren Größe und Einfluss auf die Bedienbarkeit des Systems im Vorfeld nicht bekannt sind.
 
-  - Teilproblem 3: Sicherheit bei Fehlern (würde in Teilforschungsfrage B behandelt werden -> Ergänzung)
-  - Fehlerkennung oder Funkabbruch führt nicht nur zu falscher Anzeige, sondern zu realer Bewegung
-  - Fahrzeug mit 540er-Motor erreicht ungedrosselt hohe Geschwindigkeiten
-  - Anforderung: definierter sicherer Zustand (Stopp) bei jeder Art von Fehler
-  // QUELLE: Grundprinzip "fail-safe" bzw. sicherer Zustand, z.B. DIN EN ISO 12100 (allgemein)
-  //         oder Lehrbuch zur funktionalen Sicherheit
+Darüber hinaus besitzt die Zuverlässigkeit des Systems besondere Bedeutung, da erkannte Gesten unmittelbar in reale Bewegungen des Fahrzeugs umgesetzt werden. Im Gegensatz zu rein softwarebasierten Anwendungen können fehlerhafte Erkennungen oder Kommunikationsstörungen reale Auswirkungen auf das Verhalten des Fahrzeugs haben. Daher muss untersucht werden, wie sich das System bei Fehlinterpretationen, Übertragungsfehlern oder Verbindungsabbrüchen verhält und ob ein sicherer Betriebszustand gewährleistet werden kann.
 
-  - Forschungslücke
-  - Bisherige Arbeiten bewerten Gestenerkennung häufig isoliert (Genauigkeit auf Datensätzen)
-  - Systematische Betrachtung der gesamten Kette von Geste bis Fahrzeugreaktion
-    unter variierenden Bedingungen seltener
-  // QUELLE: 2–3 verwandte Arbeiten zur Gestensteuerung von Robotern/Fahrzeugen,
-  //         die keine Ende-zu-Ende-Latenz oder keine Umgebungsvariation untersuchen
-  //         (wichtig! Belegt die Relevanz, in Kap. 2 recherchieren)
+Obwohl zahlreiche Forschungsarbeiten die Leistungsfähigkeit einzelner Gestenerkennungsverfahren untersuchen, erfolgt die Betrachtung häufig unter Laborbedingungen und mit Fokus auf die reine Erkennungsgenauigkeit. Die systematische Untersuchung einer vollständigen Steuerungskette von der Gestenerkennung bis zur Reaktion eines realen Fahrzeugs unter variierenden Umgebungsbedingungen wird dagegen deutlich seltener betrachtet.
 
-
-  - Nutzen der Arbeit
-  - Quantitative Aussagen: Wie gut funktioniert die Erkennung unter welchen Bedingungen?
-  - Aufschlüsselung der Latenz -> Identifikation von Engpässen
-  - Ableitung von Einsatzgrenzen und Handlungsempfehlungen (z.B. Mindestbeleuchtung, optimaler Abstand)
-  - Funktionsfähiger Demonstrator als Grundlage für Weiterentwicklung (Lehre, Robotik)
-
-- Kernproblem in einem Satz (Überleitung zu Zielsetzung)
-  - Es ist nicht bekannt, ob und unter welchen Bedingungen eine kamerabasierte Gestenerkennung
-    mit MediaPipe zuverlässig und schnell genug ist, um ein reales Fahrzeug sicher zu steuern.
+Daraus ergibt sich die Notwendigkeit, die Leistungsfähigkeit einer solchen Gesamtlösung unter praxisnahen Bedingungen zu untersuchen und sowohl die Erkennungsqualität als auch die Reaktionsfähigkeit und Zuverlässigkeit des Systems zu bewerten.
 
 
 == Zielsetzung und Anforderungen
@@ -141,42 +90,35 @@ Aus diesem Grund beschäftigt sich die vorliegende Arbeit mit der Entwicklung un
 
 == Forschungsfragen
 
+Aus der beschriebenen Problemstellung ergibt sich die übergeordnete Frage, ob eine kamerabasierte Gestenerkennung mit MediaPipe für die Steuerung eines realen technischen Systems geeignet ist. Zur Beantwortung dieser Fragestellung wird die vollständige Steuerungskette von der Erkennung einer Handgeste bis zur resultierenden Fahrzeugbewegung betrachtet. Da unterschiedliche Einflussfaktoren entlang dieser Kette wirken, wird die Untersuchung in zwei Teilbereiche gegliedert.
+
 === Übergeordnete Forschungsfrage
-- Inwieweit eignet sich eine kamerabasierte Gestenerkennung mittels MediaPipe zur zuverlässigen
-  Echtzeitsteuerung eines Modellfahrzeugs unter verschiedenen Umgebungsbedingungen?
-- Bewertet wird anhand: Erkennungsgenauigkeit (aus A), Latenz und Befehlszuverlässigkeit (aus B),
-  Erfüllung der Anforderungen aus 1.3
+#quote[
+Inwieweit eignet sich eine kamerabasierte Gestenerkennung mittels MediaPipe zur zuverlässigen und reaktionsschnellen Steuerung eines Modellfahrzeugs unter vunterschiedlichen Umgebungsbedingungen?
+]
+
+Die Beantwortung dieser Frage erfolgt anhand der Erkennungsleistung des Gestenerkennungssystems, des Zeitverhaltens der Steuerungskette sowie der Zuverlässigkeit der Umsetzung erkannter Gesten in Fahrzeugbewegungen.
 
 === Teilforschungsfrage A: Gestenerkennung und Bildverarbeitung
-- Welchen Einfluss haben Umgebungsbedingungen wie Lichtverhältnisse, Abstand zur Kamera
-  und unterschiedliche Benutzer auf die Erkennungsgenauigkeit der Gestenerkennung mittels MediaPipe?
-- Untersuchte Einflussgrößen (unabhängige Variablen):
-  - Licht: z.B. 3 Stufen (dunkel / Raumlicht / hell), gemessen in Lux
-  - Abstand: z.B. 0,5 / 1,0 / 1,5 / 2,0 m
-  - Benutzer: mehrere Personen (Handgröße, Hautton, Ausführung)
-- Messgröße (abhängige Variable): Erkennungsgenauigkeit pro Geste und Bedingung,
-  ergänzend Erkennungsausfälle (keine Hand erkannt)
-- Erwartetes Ergebnis: Einsatzbereich (Mindestlicht, optimaler Abstand), Nutzerabhängigkeit
-// QUELLE: MediaPipe Model Card (Fairness-Auswertung) als Vergleich zu eigenen Nutzerergebnissen
+#quote[
+Welchen Einfluss haben Umgebungsbedingungen wie Lichtverhältnisse, Abstand zur Kamera und unterschiedliche Nutzende auf die Erkennungsgenauigkeit der kamerabasierten Gestenerkennung mittels MediaPipe?
+]
+Im Mittelpunkt steht die Untersuchung der Robustheit des Gestenerkennungssystems unter praxisnahen Bedingungen. Dazu wird analysiert, wie sich verschiedene Umgebungsbedingungen auf die Erkennungsrate definierter Gesten auswirken und in welchen Situationen Einschränkungen oder Erkennungsausfälle auftreten. Ziel ist die Bestimmung geeigneter Einsatzbedingungen sowie die Bewertung der Nutzerunabhängigkeit des Systems.
+
 
 === Teilforschungsfrage B: Fahrzeugsteuerung und Echtzeitverhalten
-- Wie zuverlässig und reaktionsschnell können erkannte Gesten in Fahrbefehle
-  für ein Modellfahrzeug umgesetzt werden?
-- Messgrößen:
-  - Ende-zu-Ende-Latenz, aufgeteilt in Teilstrecken (Erkennung, Übertragung, Aktorik)
-  - Anteil korrekt ausgeführter Befehle, Paketverluste
-  - Reaktionszeit der Sicherheitslogik bei Verbindungsabbruch
-- Erwartetes Ergebnis: Latenzbudget, Identifikation des Engpasses, Nachweis des Stoppverhaltens
+#quote[
+Wie zuverlässig und reaktionsschnell können erkannte Gesten in Fahrbefehle für ein Modellfahrzeug umgesetzt werden?
+]
+
+Hierbei wird die gesamte Steuerungskette von der Erkennung eines Steuerbefehls über die Bluetooth-Übertragung bis zur Ansteuerung der Fahrzeugaktoren untersucht. Neben der Gesamtlatenz werden die einzelnen Teilstrecken analysiert, um mögliche Engpässe zu identifizieren. Zusätzlich wird bewertet, wie zuverlässig Steuerbefehle übertragen und ausgeführt werden und wie sich das System bei Kommunikationsstörungen oder Fehlerfällen verhält.
 
 === Zusammenhang der Teilforschungsfragen
-- A betrachtet den Anfang der Wirkkette (Geste -> erkannter Befehl),
-  B das Ende (erkannter Befehl -> Fahrzeugbewegung)
-- Schnittstelle: der erkannte Steuerbefehl inkl. Zeitstempel
-  -> klare Trennung der Verantwortung, gemeinsame Messbasis für die Gesamtlatenz
-- Erst die Kombination beantwortet die übergeordnete Frage:
-  System nur dann geeignet, wenn Erkennung zuverlässig (A) UND Umsetzung schnell und sicher (B)
-- Gegenseitige Abhängigkeit: Erkennungsfehler aus A wirken direkt als Fehlsteuerung in B,
-  Glättung/Filterung in A erhöht die Latenz in B -> Zielkonflikt, wird in Kap. 5 diskutiert
+Die beiden Teilforschungsfragen betrachten unterschiedliche Abschnitte derselben Steuerungskette. Während Teilforschungsfrage A den Prozess von der Handgeste bis zur Erzeugung eines Steuerbefehls untersucht, betrachtet Teilforschungsfrage B die Umsetzung dieses Befehls in eine Fahrzeugbewegung.
+
+Erst die gemeinsame Betrachtung beider Teilbereiche ermöglicht eine Bewertung der praktischen Eignung des Gesamtsystems. Eine zuverlässige Fahrzeugsteuerung setzt sowohl eine robuste Gestenerkennung als auch eine schnelle und fehlerfreie Umsetzung der erzeugten Befehle voraus. Erkennungsfehler wirken sich unmittelbar auf die Fahrzeugsteuerung aus, während Maßnahmen zur Verbesserung der Erkennungsrobustheit gleichzeitig Einfluss auf die Reaktionszeit des Systems haben können. Die Ergebnisse beider Teiluntersuchungen werden daher gemeinsam betrachtet, um die übergeordnete Forschungsfrage zu beantworten.
+
+
 -> Abbildung: Wirkkette mit Markierung der Bereiche A und B und der Schnittstelle (eigene Darstellung)
 
 Geste → Webcam → MediaPipe → Gestenklassifikation → [Befehl + Zeitstempel] → BLE → Arduino → ESC/Servo → Bewegung
