@@ -45,58 +45,6 @@ Ein weiterer Schwerpunkt liegt auf der sicheren Reaktion des Demonstrators auf u
 
 Abschließend wird das entwickelte Gesamtsystem unter realitätsnahen Bedingungen getestet, validiert und bewertet. Dafür wird ein umfangreiches Testkonzept verwendet, um alle Aspekte zu betrachten. Auf Grundlage der Ergebnisse sollen die Leistungsfähigkeit und Grenzen der KI-basierten Gestensteuerung aufgezeigt und mögliche Einsatzgrenzen des gewählten Ansatzes abgeleitet werden.
 
-- Hauptziel
-  - Entwicklung und Bewertung eines Demonstrators zur kamerabasierten Gestensteuerung
-    eines RC-Modellfahrzeugs (Tamiya Mad Bull)
-  - Gestenerkennung mit MediaPipe auf Laptop mit Webcam,
-    Übertragung per BLE an Arduino Nano 33 BLE im Fahrzeug
-  - Systematische Untersuchung von Zuverlässigkeit und Echtzeitverhalten
-    unter verschiedenen Umgebungsbedingungen
-  - Testung, Validierung, Bewertung KI basierte Gestenerkennung unter realen Bedingungen 
-
-- Teilziele
-  - Z1: Gestenerkennung mit MediaPipe inkl. Zuordnung zu Steuerbefehlen umsetzen (A)
-  - Z2: Einfluss von Licht, Abstand und Nutzer auf die Erkennung messen und bewerten (A)
-  - Z3: Fahrzeugansteuerung über vorhandenen Fahrtregler und Lenkservo umsetzen (B)
-  - Z4: Drahtlose Übertragung mit Sicherheitslogik (Timeout, Stopp) umsetzen (B)
-  - Z5: Ende-zu-Ende-Latenz und Zuverlässigkeit der Befehlsumsetzung messen (B)
-  - Z6: Gesamtbewertung und Ableitung von Einsatzgrenzen (gemeinsam)
-
-- Begriffsklärung (wichtig für Messbarkeit)
-  - Zuverlässigkeit: Anteil korrekt erkannter Gesten und korrekt ausgeführter Fahrbefehle,
-    Anteil Fehlsteuerungen, Stabilität der Verbindung
-  - Echtzeit: hier weiche Echtzeit, d.h. Reaktion innerhalb einer festgelegten Zeitgrenze,
-    gelegentliche Überschreitung führt nicht zum Systemversagen
-  // QUELLE: Kopetz (2011), Real-Time Systems: Design Principles for Distributed
-  //         Embedded Applications, Springer (Definition harte/weiche Echtzeit)
-  - Erkennungsgenauigkeit: Accuracy pro Geste, ergänzend Konfusionsmatrix
-  // QUELLE: Grundlagenwerk Klassifikationsmetriken, z.B. Géron (2022),
-  //         Hands-On Machine Learning, O'Reilly (Details in Kap. 2)
-
-- Anforderungen (mit IDs, damit sie in Kap. 4 und 5 überprüfbar sind)
-  - Funktional
-    - F1: Erkennung von mind. 4 Steuerzuständen (z.B. vorwärts, links, rechts, Stopp)
-    - F2: Drahtlose Übertragung der Befehle an das Fahrzeug
-    - F3: Ansteuerung von Fahrtregler und Lenkservo durch den Arduino
-    - F4: Keine Hand / keine gültige Geste -> Stopp
-  - Nichtfunktional (Zielwerte als Vorschlag, im Team festlegen und begründen)
-    - NF1: Erkennungsgenauigkeit ≥ 90 % unter Normalbedingungen
-    - NF2: Ende-zu-Ende-Latenz (Geste -> Fahrzeugreaktion) ≤ 200–300 ms
-    - NF3: Bewertungskonzept:
-    // QUELLE: Nielsen (1993) bzw. Miller (1968), Wahrnehmungsgrenzen aus 1.2
-    - NF3: Bildverarbeitung mit mind. 15–20 fps auf dem Laptop
-  - Sicherheit
-    - S1: Stopp bei Verbindungsverlust innerhalb ≤ 500 ms (Timeout)
-    - S2: Software-Geschwindigkeitsbegrenzung des Fahrzeugs
-    - S3: Fernabschaltung durch Bediener jederzeit möglich
-  -> evtl. Anforderungen als Tabelle (ID, Beschreibung, Zielwert, Prüfung in Kap. 4)
-
-- Abgrenzung (was die Arbeit bewusst nicht leistet)
-  - Begrenzte Anzahl statischer Gesten --> Rahmen 
-  - Keine normgerechte Not-Aus-Funktion, sondern softwarebasiertes Stoppkonzept
-  - Kein Umbau der Leistungselektronik, Nutzung des vorhandenen Fahrtreglers(wirtschaftlichkeit)
-
-
 == Forschungsfragen
 
 Aus der beschriebenen Problemstellung ergibt sich die übergeordnete Frage, ob eine kamerabasierte Gestenerkennung mit MediaPipe für die Steuerung eines realen technischen Systems geeignet ist. Zur Beantwortung dieser Fragestellung wird die vollständige Steuerungskette von der Erkennung einer Handgeste bis zur resultierenden Fahrzeugbewegung betrachtet. Da unterschiedliche Einflussfaktoren entlang dieser Kette wirken, wird die Untersuchung in zwei Teilbereiche gegliedert.
@@ -127,101 +75,10 @@ Die beiden Teilforschungsfragen betrachten unterschiedliche Abschnitte derselben
 
 Erst die gemeinsame Betrachtung beider Teilbereiche ermöglicht eine Bewertung der praktischen Eignung des Gesamtsystems. Eine zuverlässige Fahrzeugsteuerung setzt sowohl eine robuste Gestenerkennung als auch eine schnelle und fehlerfreie Umsetzung der erzeugten Befehle voraus. Erkennungsfehler wirken sich unmittelbar auf die Fahrzeugsteuerung aus, während Maßnahmen zur Verbesserung der Erkennungsrobustheit gleichzeitig Einfluss auf die Reaktionszeit des Systems haben können. Die Ergebnisse beider Teiluntersuchungen werden daher gemeinsam betrachtet, um die übergeordnete Forschungsfrage zu beantworten.
 
-
--> Abbildung: Wirkkette mit Markierung der Bereiche A und B und der Schnittstelle (eigene Darstellung)
-
-Geste → Webcam → MediaPipe → Gestenklassifikation → [Befehl + Zeitstempel] → BLE → Arduino → ESC/Servo → Bewegung
-|——————————————— Teilfrage A ———————————————|        Schnittstelle          |——————— Teilfrage B ———————|
-
-//#figure(
-  {
-    set text(size: 9pt)
-    diagram(
-      spacing: (8mm, 10mm),
-      node-stroke: strich,
-      node-corner-radius: 3pt,
-      node-inset: 6pt,
-      edge-stroke: 0.7pt,
-
-      // Hintergrundflächen der Teilbereiche
-      node(enclose: ((-1, 0), (3, 0)), fill: farbe-a, stroke: none, inset: 6pt, layer: -1),
-      node(enclose: ((-1, 2), (3, 2)), fill: farbe-b, stroke: none, inset: 6pt, layer: -1),
-
-      // Bereichsbeschriftungen
-      node((-1, 0), align(left)[*Teilfrage A*\ Gesten-\ erkennung], stroke: none),
-      node((-1, 2), align(left)[*Teilfrage B*\ Fahrzeug-\ steuerung], stroke: none),
-
-      // Teilfrage A: Geste -> Befehl
-      node((0, 0), [Geste\ (Nutzer)], fill: white),
-      node((1, 0), [Webcam], fill: white),
-      node((2, 0), [MediaPipe\ Hands], fill: white),
-      node((3, 0), [Gesten-\ klassifikation], fill: white),
-
-      // Schnittstelle
-      node((3, 1), [Steuerbefehl\ + Zeitstempel], fill: white,
-        stroke: (thickness: strich, dash: "dashed")),
-      node((2, 1), text(style: "italic")[Schnittstelle A/B], stroke: none),
-
-      // Teilfrage B: Befehl -> Bewegung
-      node((3, 2), [BLE-\ Übertragung], fill: white),
-      node((2, 2), [Arduino Nano\ 33 BLE], fill: white),
-      node((1, 2), [Fahrtregler\ / Lenkservo], fill: white),
-      node((0, 2), [Fahrzeug-\ bewegung], fill: white),
-
-      // Wirkkette
-      edge((0, 0), (1, 0), "-|>"),
-      edge((1, 0), (2, 0), "-|>"),
-      edge((2, 0), (3, 0), "-|>"),
-      edge((3, 0), (3, 1), "-|>"),
-      edge((3, 1), (3, 2), "-|>"),
-      edge((3, 2), (2, 2), "-|>"),
-      edge((2, 2), (1, 2), "-|>"),
-      edge((1, 2), (0, 2), "-|>"),
-
-      // Rückkopplung über den Menschen
-      edge((0, 2), (0, 0), "--|>", [visuelle\ Rückmeldung], label-side: right),
-    )
-  },
-  caption: [Wirkkette der Gestensteuerung mit Zuordnung der Teilforschungsfragen (eigene Darstellung)],
-) <wirkkette>
-
 == Aufgabenaufteilung
-1.5 Aufbau der Arbeit und Aufgabenaufteilung
-typst
-Copy code
-== Aufbau der Arbeit und Aufgabenaufteilung
+Die inhaltliche Aufteilung der Arbeit orientiert sich an den beiden Teilforschungsfragen. Audrey bearbeitet die Gestenerkennung und Bildverarbeitung (Teilforschungsfrage A), Nele die Fahrzeugsteuerung und das Echtzeitverhalten (Teilforschungsfrage B). Die praktische Umsetzung wird dagegen nicht aufgeteilt. Programmierung, Aufbau und Verkabelung, Integration, Tests sowie die dazugehörige Dokumentation erfolgen bei gemeinsamen Arbeitstreffen. Gemeinsame Abschnitte werden einzeln geschrieben und dann abgesprochen, als auch diskutiert, sowie geändert. 
 
-- Aufbau der Arbeit (je Kapitel 1–2 Sätze)
-  - Kap. 2 Stand der Technik: Grundlagen Gestenerkennung und MediaPipe,
-    RC-Fahrzeugtechnik, BLE, Echtzeit; verwandte Arbeiten und Forschungslücke
-  - Kap. 3 Methode und Umsetzung: Systemarchitektur, Umsetzung der Gestenerkennung,
-    Fahrzeugansteuerung und Übertragung, Sicherheitskonzept, Versuchsplanung
-  - Kap. 4 Ergebnisse: Messergebnisse zu Teilfrage A und B, Prüfung der Anforderungen aus 1.3
-  - Kap. 5 Fazit: Beantwortung der Forschungsfragen, kritische Reflexion,
-    Wirtschaftlichkeit und Nachhaltigkeit, Ausblick
-  -> Verweis auf Wirkkette (wirkkette): Kapitel folgen der Kette von der Geste zur Bewegung
-
-- Grundprinzip der Aufteilung
-  - Arbeit im Zweierteam, Aufteilung entlang der Wirkkette
-  - [Name A]: Teilforschungsfrage A, Gestenerkennung und Bildverarbeitung
-  - [Name B]: Teilforschungsfrage B, Fahrzeugsteuerung und Echtzeitverhalten
-  - Trennlinie: der Steuerbefehl mit Zeitstempel als definierte Schnittstelle (siehe 1.4)
-  - Vorteil: eigenständige, einzeln bewertbare Beiträge bei gemeinsamem Gesamtsystem
-
-  - Gemeinsame Aufgaben
-  - Festlegung der Schnittstelle (Befehlsformat, Zeitstempel, Gestenset)
-  - Systemintegration und Ende-zu-Ende-Tests
-  - Messung der Gesamtlatenz (benötigt Daten aus beiden Teilen)
-  - Einleitung, Fazit, Beantwortung der übergeordneten Forschungsfrage
-  - Projektorganisation: Versionsverwaltung (Git), Literaturverwaltung (Zotero), Typst-Vorlage
-
-- Kennzeichnung im Dokument
-  - Verantwortliche Person pro Kapitel in Tabelle (siehe unten),
-    ggf. zusätzlich Kennzeichnung in der Kapitelüberschrift oder Fußnote
-  // QUELLE: Leitfaden / Prüfungsordnung der Hochschule zu Gruppenarbeiten
-  //         (Vorgabe zur Kennzeichnung prüfen, keine Literaturquelle nötig)
-
-  #figure(
+#figure(
   {
     set text(size: 9pt)
     table(
@@ -229,29 +86,35 @@ Copy code
       align: (left, left, left),
       inset: 5pt,
       stroke: 0.5pt,
-      table.header([*Kapitel*], [*Inhalt*], [*Verantwortung*]),
+      table.header([*Kapitel/Bereich*], [*Aufgaben und Inhalte*], [*Verantwortung*]),
 
-      [1],   [Einleitung], [gemeinsam],
+      [1], [Einleitung, Problemstellung, Zielsetzung, Forschungsfrage, Arbeitsaufteilung], [gemeinsam],
 
       table.cell(colspan: 3, fill: luma(240))[*2 Stand der Technik*],
-      [2.x], [Kamerabasierte Gestenerkennung, MediaPipe Hands, Klassifikationsmetriken], [Name A],
-      [2.x], [RC-Fahrzeugtechnik, Mikrocontroller, BLE, Echtzeitsysteme], [Name B],
-      [2.x], [Verwandte Arbeiten und Forschungslücke], [gemeinsam],
+      [2.1 - 2.3], [Embedded System, Kamerabasierte Gestenerkennung, OV7675-Kamera], [Audrey],
+      [2.4 - 2.5], [Bluetooth Low Energy, Aktorik des Modellfahrzeugs], [Nele],
+    
+      table.cell(colspan: 3, fill: luma(240))[*3 Konzeption und Methode*],
+      [3.1, 3.3,3.5], [Systemarichtektur, Sicherheitskonzept, Testkonzept Forschungsfrage 2], [Nele],
+      [3.2, 3.4, 3.6], [Konzept Gestensteuerung, Testkonzept Forschungsfrage 2, Methodisches Vorgehen], [Audrey],
 
-      table.cell(colspan: 3, fill: luma(240))[*3 Methode und Umsetzung*],
-      [3.x], [Systemarchitektur und Schnittstelle], [gemeinsam],
-      [3.x], [Umsetzung Gestenerkennung und Befehlserzeugung], [Name A],
-      [3.x], [Umsetzung Fahrzeugansteuerung, Übertragung und Sicherheitslogik], [Name B],
-      [3.x], [Versuchsplanung Umgebungsbedingungen], [Name A],
-      [3.x], [Versuchsplanung Latenz und Zuverlässigkeit], [Name B],
+      table.cell(colspan: 3, fill: luma(240))[*Praktische Umsetzung – gemeinsame Arbeit*],
+      [Umsetzung], [Programmierung, Aufbau und Verkabelung der Komponenten, BLE-Integration und Inbetriebnahme], [gemeinsam],
+      [Umsetzung], [Systemintegration, Fehlersuche und technische Anpassungen], [gemeinsam],
+      [Umsetzung], [Durchführung und Protokollierung der Versuche sowie Dokumentation der praktischen Arbeit], [gemeinsam],
 
-      table.cell(colspan: 3, fill: luma(240))[*4 Ergebnisse*],
-      [4.x], [Ergebnisse Teilforschungsfrage A], [Name A],
-      [4.x], [Ergebnisse Teilforschungsfrage B], [Name B],
-      [4.x], [Gesamtsystem und Anforderungsprüfung], [gemeinsam],
-
-      [5],   [Fazit, Diskussion und Ausblick], [gemeinsam],
+      table.cell(colspan: 3, fill: luma(240))[*Ergebnisse und Bewertung*],
+      [5.1, 5.2], [Messungen und Analyse, Diskussion], [gemeinsam],
+      [5.2.1], [Ergebnis Bewertung der Gestensteuerung], [Audrey],
+      [5.2.2], [Ergebnis Bewertung der Fahrtzeugsteuerung], [Nele],
+      [5.2.3], [Diskussion beider Ergebnisse im Hinblick auf die Zielsetzung], [gemeinsam],
+      
+      table.cell(colspan: 3, fill: luma(240))[*Fazit*],
+      [6.1], [Fazit Bewertung der Gestensteuerung], [Audrey],
+      [6.2], [Fazit Bewertung der Fahrtzeugsteuerung], [Nele],
+      [6.3, 6.4, 6.5], [Fazit, Kritische Reflexion, Ausblick], [gemeinsam],
+      
     )
   },
-  caption: [Aufgabenaufteilung nach Kapiteln],
+  caption: [Aufgabenaufteilung nach Forschungsfragen und gemeinsame praktische Umsetzung],
 ) <tab-aufgabenteilung>
