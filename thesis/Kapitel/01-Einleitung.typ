@@ -1,7 +1,6 @@
 #import "@preview/fletcher:0.5.8": diagram, node, edge
 
 = Einleitung
-
 == Motivation
 
 Die Interaktion zwischen Mensch und Maschine hat sich in den vergangenen Jahren kontinuierlich weiterentwickelt. Während technische Systeme lange Zeit hauptsächlich über klassische Eingabegeräte wie Tastaturen, Mäuse oder Touchscreens bedient wurden, gewinnen zunehmend natürliche und intuitive Bedienkonzepte an Bedeutung. Insbesondere berührungslose Interaktionsformen ermöglichen eine intuitive Bedienung technischer Systeme, ohne dass physische Eingabegeräte verwendet werden müssen.

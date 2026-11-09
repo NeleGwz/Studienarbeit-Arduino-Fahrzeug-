@@ -7,12 +7,12 @@
 -> Bluetooth-Verbindung
 -> Datenfluss durch das System
 
-=== Fahrzeugsteuerung
+== Fahrzeugsteuerung
 -> Ansteuerung des Servos
 -> Ansteuerung des Fahrtenreglers
 -> Zuordung von Steuerbefehlen zu Fahrmanövern
 
-=== Kommunikation
+== Kommunikation
 -> Bluetooth Low Energy
 -> Sender- und Empfänger
 -> Übertragene Daten
