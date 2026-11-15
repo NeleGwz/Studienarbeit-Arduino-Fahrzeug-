@@ -31,16 +31,29 @@ Darüber hinaus besitzt die Zuverlässigkeit des Systems besondere Bedeutung, da
 Obwohl zahlreiche Forschungsarbeiten die Leistungsfähigkeit einzelner Gestenerkennungsverfahren untersuchen, erfolgt die Betrachtung häufig unter Laborbedingungen und mit Fokus auf die reine Erkennungsgenauigkeit. Die systematische Untersuchung einer vollständigen Steuerungskette von der Gestenerkennung bis zur Reaktion eines realen Fahrzeugs unter variierenden Umgebungsbedingungen wird dagegen deutlich seltener betrachtet.
 
 Daraus ergibt sich die Notwendigkeit, die Leistungsfähigkeit einer solchen Gesamtlösung unter praxisnahen Bedingungen zu untersuchen und sowohl die Erkennungsqualität als auch die Reaktionsfähigkeit und Zuverlässigkeit des Systems zu bewerten.
+// Ergänzung wirtschaftlichkeit 
+Neben der technischen Umsetzbarkeit ist für eine mögliche spätere Anwendung auch relevant, ob sich der Demonstrator mit vertretbarem Aufwand zu einem wirtschaftlich tragfähigen Produkt weiterentwickeln ließe.
 
 
-== Zielsetzung und Anforderungen
+== Zielsetzung
+// Neue Version -> 
+Ziel dieser Projektarbeit ist die Entwicklung, Umsetzung und Bewertung eines Demonstrators zur kamerabasierten Gestensteuerung eines RC-Modellfahrzeugs. Als Versuchsplattform dient ein Tamiya Mad Bull 2WD Buggy. Die Gesten sollen mit einer OV7675-Kamera erfasst und von einem Arduino Nano 33 BLE ausgewertet werden. Die erkannten Gesten werden festgelegten Fahr- und Lenkbefehlen zugeordnet und über Bluetooth Low Energy (BLE) an den im Fahrzeug verbauten Arduino übertragen, der den Fahrtregler und das Lenkservo ansteuert.
+
+Die Leistungsfähigkeit des Demonstrators wird anhand der Erkennungsgenauigkeit unter unterschiedlichen Lichtverhältnissen, Kameraabständen und Nutzern sowie anhand der Ende-zu-Ende-Latenz und Zuverlässigkeit der Befehlsübertragung untersucht. Zusätzlich wird bewertet, ob das System bei fehlender oder uneindeutiger Gestenerkennung sowie bei einem Verbindungsverlust zuverlässig in einen definierten Stoppzustand übergeht. Eine Geschwindigkeitsbegrenzung und eine manuelle Fernabschaltung ergänzen das Sicherheitskonzept.
+
+Auf Grundlage der Versuchsergebnisse werden die Leistungsfähigkeit und die Grenzen des Demonstrators beurteilt. Dabei sollen insbesondere die Bedingungen aufgezeigt werden, unter denen eine zuverlässige Gestensteuerung möglich ist, sowie mögliche Einsatzgrenzen des gewählten Ansatzes.
+
+Ergänzend wird eine überschlägige Wirtschaftlichkeits- und Kommerzialisierungsbetrachtung durchgeführt, um einzuschätzen, welche technischen, regulatorischen und wirtschaftlichen Voraussetzungen für eine mögliche Vermarktung des Prototyps erforderlich wären und ob diese grundsätzlich wirtschaftlich sinnvoll erscheint.
+
+//Alte Version -> 
 Ziel dieser Projektarbeit ist die Entwicklung und Bewertung eines Demonstrators zur kamerabasierten Gestensteuerung eines RC-Modellfahrzeugs. Als Versuchsplattform dient ein Tamiya Mad Bull 2WD Buggy, dessen Fahr- und Lenkbewegungen durch zuvor definierte Handgesten gesteuert werden sollen.
 
 Die Erkennung der Gesten erfolgt mithilfe von der Kamera OV7675 und einem Ardunio Nano 33 BLE aus dem Tiny Machine Lerning Kit von Ardunio. Eine erkannte Gesten wird dabei in die festgelegten Steuerbefehle wie Vorwärts, Links, Rechts und Stopp zugeordnet und über Bluetooth Low Energy (BLE) an einen Arduino Nano 33 BLE im Fahrzeug übertragen. Der Arduino verarbeitet die empfangenen Steuerbefehle und steuert damit den Fahrtregler des Motors sowie das Lenkservo an. Dadurch werden die entsprechenden Fahr- und Lenkbewegungen ausgeführt.
 
-Neben der technischen Umsetzung steht insbesondere die systematische Untersuchung der Zuverlässigkeit und des Echtzeitverhaltens des Gesamtsystems im Mittelpunkt. Hierzu wird die Gestenerkennung unter unterschiedlichen Umgebungsbedingungen untersucht. Insbesondere werden der Einfluss von Lichtverhältnissen, Abstand zur Kamera und unterschiedlichen Nutzern auf die Erkennungsgenauigkeit betrachtet. Ergänzend werden die Ende-zu-Ende-Latenz zwischen Geste und Fahrzeugreaktion sowie die zuverlässige Übertragung und Umsetzung der Steuerbefehle analysiert.
+Neben der technischen Umsetzung steht insbesondere die systematische Untersuchung der Zuverlässigkeit und des Echtzeitverhaltens des Gesamtsystems im Mittelpunkt. Hierzu wird die Gestenerkennung unter unterschiedlichen Umgebungsbedingungen untersucht. 
+(Insbesondere werden der Einfluss von Lichtverhältnissen, Abstand zur Kamera und unterschiedlichen Nutzern auf die Erkennungsgenauigkeit betrachtet. Ergänzend werden die Ende-zu-Ende-Latenz zwischen Geste und Fahrzeugreaktion sowie die zuverlässige Übertragung und Umsetzung der Steuerbefehle analysiert.)
 
-Ein weiterer Schwerpunkt liegt auf der sicheren Reaktion des Demonstrators auf ungültige oder ausbleibende Steuerinformationen. Bei fehlender Hand, einer nicht eindeutig erkannten Geste oder einem Verbindungsverlust soll das Fahrzeug in einen definierten Stoppzustand übergehen. Ergänzend werden eine softwareseitige Geschwindigkeitsbegrenzung sowie eine Möglichkeit zur manuellen Fernabschaltung vorgesehen.
+(Ein weiterer Schwerpunkt liegt auf der sicheren Reaktion des Demonstrators auf ungültige oder ausbleibende Steuerinformationen. Bei fehlender Hand, einer nicht eindeutig erkannten Geste oder einem Verbindungsverlust soll das Fahrzeug in einen definierten Stoppzustand übergehen. Ergänzend werden eine softwareseitige Geschwindigkeitsbegrenzung sowie eine Möglichkeit zur manuellen Fernabschaltung vorgesehen.)
 
 Abschließend wird das entwickelte Gesamtsystem unter realitätsnahen Bedingungen getestet, validiert und bewertet. Dafür wird ein umfangreiches Testkonzept verwendet, um alle Aspekte zu betrachten. Auf Grundlage der Ergebnisse sollen die Leistungsfähigkeit und Grenzen der KI-basierten Gestensteuerung aufgezeigt und mögliche Einsatzgrenzen des gewählten Ansatzes abgeleitet werden.
 

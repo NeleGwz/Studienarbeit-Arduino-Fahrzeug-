@@ -1,5 +1,17 @@
-= Konzeption und Methode
+= Anforderungen, Konzeption und Methodik
+In diesem Kapitel werden ausgehend von der Motivation und Zielsetzung die einzelnen Konzepte der Systemkomponenten und Anforderungen an den Demonstartor abgeleitet, sowie die methodische Vorgehensweise zur Umsetzung und Bewertung des Gesamtsystems beschrieben.
+
+== Anforderungen an den Demonstrator und das Gesamtsystem
+Der Demonstrator und das Gesamtsystem müssen festgelegte Anforderungen erfüllen, damit das Projektziel sicher erreicht und anhand nachvollziehbarer Kriterien bewertet werden kann. Zusätzlich setzten die definierten Anforderungen den Maßstab für die Bewertung der technischen Entwicklung und möglichen Umsetzung zu Kommerziellen Nutzen. 
+
+Für einen sicheren Betrieb ist eine wichitge Anforderungen an das Gesamtsystem die Möglichkeit über eine manuelle Not-Aus-Möglichkeit zu verfügen, mit der die Bewegung des Fahrzeugs unterbrochen werden kann. Die Fahrzeuggeschwindigkeit muss zusätzlich softwareseitig begrenzbar sein, da der Madbull 2WD serienmäßig eine Geschwindigkeit bis zu 30 km/h erreicht. Dies dient zum Schutz des Prototypen, zum Test des Sicherheitsystems und zum Test des Sicherheitsystem. Außerdem muss das Fahrzeug bei einer unterbrochenen BLE-Verbindung oder bei ausbleibenden beziehungsweise nicht eindeutig erkannten Steuerbefehlen in einen definierten Stoppzustand wechseln. Die Zuverlässigkeit der Verbindung und die Reaktion des Systems im allgemeinen sowie auf solche Fehlerfälle werden im Rahmen der zweiten Forschungsfrage untersucht.
+
+Die ki-gestütze Gestenerkennung muss anhand ihrer Erkennungsqualität bewertet werden. Dazu wird geprüft, wie zuverlässig die Gesten unter unterschiedlichen Bedingungen erkannt werden, beispielsweise bei variierenden Lichtverhältnissen, Kameraabständen und Nutzern. Dabei soll eine hohe durschnittliche Erkennungsqualität in der Praxis von 85% bis 95% erreichen. Diese Untersuchung untersucht die erste Forschungsfrage.
+
+Die Anforderungen an Erkennung und Sicherheit werden in realitätsnahen Testszenarien überprüft. Die Szenarien sollen unterschiedliche Einsatzbedingungen abbilden und sowohl die korrekte Umsetzung der Steuerbefehle als auch die sichere Reaktion des Fahrzeugs erfassen. Die konkreten Prüfbedingungen und gegebenenfalls erforderlichen Grenzwerte werden im Testkonzept festgelegt.
+
 == Systemkonzept
+
 === Systemarchitektur (Nele)
 -> Gesamtsystem mit zwei Ardunio Nano 33 BLE Sense
 -> Kameraeinheit
