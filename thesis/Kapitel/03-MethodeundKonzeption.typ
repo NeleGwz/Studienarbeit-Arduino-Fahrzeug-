@@ -11,8 +11,12 @@ Die ki-gestütze Gestenerkennung muss anhand ihrer Erkennungsqualität bewertet 
 Die Anforderungen an Erkennung und Sicherheit werden in realitätsnahen Testszenarien überprüft. Die Szenarien sollen unterschiedliche Einsatzbedingungen abbilden und sowohl die korrekte Umsetzung der Steuerbefehle als auch die sichere Reaktion des Fahrzeugs erfassen. Die konkreten Prüfbedingungen und gegebenenfalls erforderlichen Grenzwerte werden im Testkonzept festgelegt.
 
 == Systemkonzept
+Ein Systemkonzept bildet das technische und funktionale Fundament für einen Prototypen und stellt sicher, dass der Prototyp angepasst auf die gebildeten Anforderungen entwickelt wird. Der Fokus liegt daher auf einem angemessenen Funktionsumfang und einem effizienten Einsatz der verfügbaren Ressourcen. Zusätzlich werden dadurch die Basis der Testkriterien gebildet und die Basis für die Weiterentwicklung geschaffen. 
 
 === Systemarchitektur (Nele)
+Die Systemarchitektur ist das technische und strukturelle Grundgerüst des Prototypen. Damit schafft es einen Gesamtüberblick über alle Systemkompoenten und verdeutlicht deren Zusammenhänge. Zusätzlich stellt es die Überprüfung der Systemarchitektur an die Anforderungen heraus. 
+
+Die Grundlage des Prototypen ist der Tamiya Mad Bull 2WD Buggy mit dem Fahrtregler 
 -> Gesamtsystem mit zwei Ardunio Nano 33 BLE Sense
 -> Kameraeinheit
 -> Fahrzeugsteuerung
