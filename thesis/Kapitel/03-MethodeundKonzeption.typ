@@ -16,7 +16,10 @@ Ein Systemkonzept bildet das technische und funktionale Fundament für einen Pro
 === Systemarchitektur (Nele)
 Die Systemarchitektur ist das technische und strukturelle Grundgerüst des Prototypen. Damit schafft es einen Gesamtüberblick über alle Systemkompoenten und verdeutlicht deren Zusammenhänge. Zusätzlich stellt es die Überprüfung der Systemarchitektur an die Anforderungen heraus. 
 
-Die Grundlage des Prototypen ist der Tamiya Mad Bull 2WD Buggy mit dem Fahrtregler 
+Als Basis des Prototyps dient der Tamiya Mad Bull 2WD Buggy. Er ist mit einem Tamiya-Fahrtregler TEU-101BK, einem Servo C507 und einem Hoovo-NiMH-Akkupack mit 7,2 V ausgestattet. Die Steuerungs- und Kommunikationsfunktionen werden mit zwei Arduino Nano 33 BLE Sense umgesetzt. Für erste Versuche wird die Kamera OV7675 aus dem Tiny Machine Learning Kit verwendet. Sollte sich diese für den vorgesehenen Einsatz als ungeeignet erweisen, wird eine alternative Kamera ausgewählt und die Entscheidung dafür begründet.
+
+Die Kamera erfasst Bilder der Umgebung. Diese werden auf dem ersten Arduino Nano 33 BLE Sense mithilfe des mit Edge Impulse entwickelten Machine-Learning-Modells ausgewertet. Auf Grundlage des Auswertungsergebnisses wird ein Fahrbefehl bestimmt und an den zweiten Arduino im Fahrzeug weitergeleitet. 
+ 
 -> Gesamtsystem mit zwei Ardunio Nano 33 BLE Sense
 -> Kameraeinheit
 -> Fahrzeugsteuerung
@@ -24,11 +27,25 @@ Die Grundlage des Prototypen ist der Tamiya Mad Bull 2WD Buggy mit dem Fahrtregl
 -> Datenfluss durch das System
 
 == Fahrzeugsteuerung
--> Ansteuerung des Servos
--> Ansteuerung des Fahrtenreglers
--> Zuordung von Steuerbefehlen zu Fahrmanövern
+Die Fahrzeugsteuerung setzt die übermittelten Fahrbefehle in Steuersignale für Servo und Fahrtregler um. Der Servo bestimmt den Lenkeinschlag der Vorderräder, während der Fahrtregler den Elektromotor und damit die Geschwindigkeit beziehungsweise Fahrtrichtung steuert. Die vom Machine-Learning-Modell erkannten Steuerbefehle werden zuvor festgelegten Fahrmanövern zugeordnet. Für jedes Manöver werden passende Einstellungen für Lenkung und Antrieb definiert.
+
+#table(
+  columns: 4,
+  align: center,
+  stroke: 0.5pt,
+  inset: 6pt,
+
+  [*Steuerbefehl*], [*Fahrmanöver*], [*Servo*], [*Fahrtregler*],
+
+  [Noch festzulegen], [Vorwärtsfahrt], [Wert ergänzen], [Wert ergänzen],
+  [Noch festzulegen], [Rückwärtsfahrt], [Wert ergänzen], [Wert ergänzen],
+  [Noch festzulegen], [Linkskurve], [Wert ergänzen], [Wert ergänzen],
+  [Noch festzulegen], [Rechtskurve], [Wert ergänzen], [Wert ergänzen],
+  [Noch festzulegen], [Stopp], [Wert ergänzen], [Wert ergänzen],
+)
 
 == Kommunikation
+Die Kommunikation zwischen den beiden Arduino Nano 33 BLE Sense erfolgt drahtlos über Bluetooth Low Energy (BLE). Der Arduino, der die Kamerabilder auswertet, sendet den daraus abgeleiteten Fahrbefehl an den zweiten Arduino. Dieser empfängt den Befehl und setzt ihn über die Fahrzeugsteuerung um. Übertragen wird somit der Fahrbefehl und nicht das vollständige Kamerabild.
 -> Bluetooth Low Energy
 -> Sender- und Empfänger
 -> Übertragene Daten
