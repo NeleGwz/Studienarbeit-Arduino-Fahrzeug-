@@ -31,12 +31,18 @@ Darüber hinaus besitzt die Zuverlässigkeit des Systems besondere Bedeutung, da
 Obwohl zahlreiche Forschungsarbeiten die Leistungsfähigkeit einzelner Gestenerkennungsverfahren untersuchen, erfolgt die Betrachtung häufig unter Laborbedingungen und mit Fokus auf die reine Erkennungsgenauigkeit. Die systematische Untersuchung einer vollständigen Steuerungskette von der Gestenerkennung bis zur Reaktion eines realen Fahrzeugs unter variierenden Umgebungsbedingungen wird dagegen deutlich seltener betrachtet.
 
 Daraus ergibt sich die Notwendigkeit, die Leistungsfähigkeit einer solchen Gesamtlösung unter praxisnahen Bedingungen zu untersuchen und sowohl die Erkennungsqualität als auch die Reaktionsfähigkeit und Zuverlässigkeit des Systems zu bewerten.
-// Ergänzung wirtschaftlichkeit 
+
+Abbildung 1 gibt einen Überblick über die funktionalen Hauptschritte des entwickelten Gesamtsystems. Von der Erfassung der Handgeste über die kamerabasierte Verarbeitung und die Bluetooth-Übertragung bis zur Ansteuerung der Fahrzeugaktoren bildet die Darstellung die zentrale Steuerungskette dieser Arbeit ab.
+
+#figure(
+  image("../Bilder/Skizze-Überblick-finished.png", width: 100%),
+  caption: [Überblick über die gestenbasierte Fahrzeugsteuerung],
+) <fig-systemueberblick>
+ 
 Neben der technischen Umsetzbarkeit ist für eine mögliche spätere Anwendung auch relevant, ob sich der Demonstrator mit vertretbarem Aufwand zu einem wirtschaftlich tragfähigen Produkt weiterentwickeln ließe.
 
 
-== Zielsetzung
-// Neue Version -> 
+== Zielsetzung 
 Ziel dieser Projektarbeit ist die Entwicklung, Umsetzung und Bewertung eines Demonstrators zur kamerabasierten Gestensteuerung eines RC-Modellfahrzeugs. Als Versuchsplattform dient ein Tamiya Mad Bull 2WD Buggy. Die Gesten sollen mit einer OV7675-Kamera erfasst und von einem Arduino Nano 33 BLE ausgewertet werden. Die erkannten Gesten werden festgelegten Fahr- und Lenkbefehlen zugeordnet und über Bluetooth Low Energy (BLE) an den im Fahrzeug verbauten Arduino übertragen, der den Fahrtregler und das Lenkservo ansteuert.
 
 Die Leistungsfähigkeit des Demonstrators wird anhand der Erkennungsgenauigkeit unter unterschiedlichen Lichtverhältnissen, Kameraabständen und Nutzern sowie anhand der Ende-zu-Ende-Latenz und Zuverlässigkeit der Befehlsübertragung untersucht. Zusätzlich wird bewertet, ob das System bei fehlender oder uneindeutiger Gestenerkennung sowie bei einem Verbindungsverlust zuverlässig in einen definierten Stoppzustand übergeht. Eine Geschwindigkeitsbegrenzung und eine manuelle Fernabschaltung ergänzen das Sicherheitskonzept.
