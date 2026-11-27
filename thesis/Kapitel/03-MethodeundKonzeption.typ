@@ -10,7 +10,12 @@ Die KI-gestütze Gestenerkennung muss anhand ihrer Erkennungsqualität bewertet 
 
 Die Anforderungen an Erkennung und Sicherheit werden in realitätsnahen Testszenarien überprüft. Die Szenarien sollen unterschiedliche Einsatzbedingungen abbilden und sowohl die korrekte Umsetzung der Steuerbefehle als auch die sichere Reaktion des Fahrzeugs erfassen. Die konkreten Prüfbedingungen und gegebenenfalls erforderlichen Grenzwerte werden im Testkonzept festgelegt.
 
--> Grafik Übersicht Anforderungen 
+Die zentralen Anforderungen sind in @fig-anforderungen-uebersicht zusammengefasst.
+
+#figure(
+  image("../Bilder/Anforderungen-Übersicht.svg", width: 100%),
+  caption: [Übersicht der Anforderungen an Gestenerkennung, Kommunikation und Sicherheit],
+) <fig-anforderungen-uebersicht>
 
 == Systemkonzept
 Ein Systemkonzept bildet das technische und funktionale Fundament für einen Prototypen und stellt sicher, dass der Prototyp angepasst auf die gebildeten Anforderungen entwickelt wird. Der Fokus liegt daher auf einem angemessenen Funktionsumfang und einem effizienten Einsatz der verfügbaren Ressourcen. Zusätzlich werden dadurch die Basis der Testkriterien gebildet und die Basis für die Weiterentwicklung geschaffen. 
