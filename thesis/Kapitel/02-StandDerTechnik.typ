@@ -119,17 +119,56 @@ Für die Übertragung von Fahrbefehlen ist neben der Zuverlässigkeit der BLE-Ve
 
 == Aktorik eines Modellfahrzeugs (Nele)
 
--> Allgemeiner Aufbau 
+Die Aktorik bildet den Teil eines technischen Systems, der elektrische Steuersignale in eine physikalische Bewegung umsetzt. Bei einem Modellfahrzeug umfasst sie insbesondere den Antrieb und die Lenkung. Im verwendeten Tamiya Mad Bull 2WD übernimmt ein Gleichstrommotor den Antrieb des Fahrzeugs, während ein Servomotor die Stellung der Vorderräder und damit die Fahrtrichtung beeinflusst. Zwischen der Steuerung und dem Antriebsmotor befindet sich zusätzlich ein elektronischer Fahrtregler, der die vom Steuerungssystem vorgegebene Fahrinformation in eine entsprechende Ansteuerung des Motors umsetzt.
+
+Der Tamiya Mad Bull ist ein RC-Modell im Maßstab 1:10. Das Verhältnis beschreibt die geometrische Verkleinerung. Beispielsweise entspricht eine Länge von 10 cm am Modell 1 m beim maßstabsbezogenen Vorbild. Der Maßstab legt jedoch weder die Motordrehzahl noch die elektrische Leistung oder die Masse im Verhältnis 1:10 fest. Bei geometrisch ähnlichen Körpern würde das Volumen mit der dritten Potenz der Längenskalierung abnehmen. Reale Modellfahrzeuge weichen davon durch ihre eigenen Werkstoffe, Motoren, Akkus und Bauteile ab. Die Wahl von 1:10 ist eine Konstruktionsentscheidung, die kompakte Abmessungen mit ausreichend Platz für Antrieb, Akku und Fahrwerk verbindet. Technisch zwingend ist dieser Maßstab nicht.
 
 === Servo 
 
--> PWM-Ansteuerung, Umsetzung eines Lenkwinkels, Mittelstelung und Endanschläge
+Für die Lenkung des Modellfahrzeugs wird der Servo C507 eingesetzt. Ein Servomotor dient im Gegensatz zum Antriebsmotor nicht primär der kontinuierlichen Rotation, sondern der gezielten Einstellung einer bestimmten mechanischen Position. Intern besteht ein typischer RC-Servo aus einem Gleichstrommotor, einem Getriebe, einer Positionsrückführung und einer Regelelektronik. Die tatsächliche Stellung der Abtriebsachse wird erfasst und mit der durch das Steuersignal vorgegebenen Sollposition verglichen. Bei einer Abweichung bewegt die interne Regelung den Motor so lange, bis die gewünschte Position erreicht ist.
+
+Der im Modellfahrzeug verwendete Servo C507 ist in @fig-servo-c507 dargestellt.
+
+#figure(
+  image("../Bilder/Servo-C507.jpg", width: 40%),
+  caption: [Im Demonstrator verwendeter Servo C507],
+) <fig-servo-c507>
+
+Im Modellfahrzeug ist der Servo mechanisch mit der Lenkung verbunden. Durch unterschiedliche Sollpositionen können die Vorderräder nach links, in Mittelstellung oder nach rechts bewegt werden. Im entwickelten Demonstrator wird die Sollposition durch den fahrzeugseitigen Arduino vorgegeben. Dadurch können die erkannten Gesten für „Links“ und „Rechts“ unmittelbar in entsprechende Lenkbewegungen umgesetzt werden. 
+
+Die Sollposition des Servos wird über ein pulsweitenmoduliertes Steuersignal (PWM) vorgegeben. Dabei bestimmt die Dauer des Steuerimpulses die angeforderte Position. Im Programm wird die Arduino-Servo-Bibliothek verwendet, die einen Positionswert in Winkelgraden entgegennimmt und das entsprechende Steuersignal ausgibt. Der angegebene Winkel beschreibt die Stellung der Servoabtriebsachse. Der tatsächliche Lenkwinkel der Räder hängt zusätzlich von der mechanischen Verbindung zwischen Servo und Lenkung ab.
+
+Bei der Erprobung des Servos wurden 90° als Mittelstellung sowie 45° und 135° als linker und rechter Lenkanschlag verwendet. In der Fahrzeugsteuerung sind für die Lenkbefehle 60° für links, 90° für die Mittelstellung und 120° für rechts hinterlegt. Die im Fahrbetrieb verwendeten Sollpositionen liegen damit innerhalb der im Funktionstest geprüften Anschlagspositionen. Diese Werte gelten für den konkreten Aufbau und lassen sich nicht ohne erneute Prüfung auf andere Servos oder Lenkmechanismen übertragen.
 
 === Elektronischer Fahrtregler 
+Der elektronische Fahrtregler, kurz ESC (Electronic Speed Controller), bildet die Schnittstelle zwischen der Steuerelektronik und dem leistungsstärkeren Antriebsmotor. Ein Mikrocontroller kann den Fahrmotor nicht direkt ansteuern, da dessen benötigte Ströme deutlich über den Ausgangsströmen eines Mikrocontrollers liegen. Der Fahrtregler übernimmt deshalb die eigentliche Leistungsansteuerung des Motors. 
 
--> Funktion (ESC), PWM-Signal zur Geschwindigkeitssteuerung, Pulsweitenwerte, Sicherheitsmechanismen (piepen bei fehlender Verbindung, etc.)
+Der im Modellfahrzeug verwendete Fahrtregler Tamyia TEU-101BK ist in @fig-ESC-TEU-101BK dargestellt.
+
+#figure(
+  image("../Bilder/Fahrtregler.jpg", width: 40%),
+  caption: [Im Demonstrator verwendeter Fahrtregler Tamyia TEU-101BK],
+) <fig-ESC-TEU-101BK>
+
+Im Modellfahrzeug verarbeitet der ESC ein Steuersignal, das den gewünschten Betriebszustand des Motors vorgibt. Bei Modellbau-Fahrtreglern wird diese Vorgabe häufig über ein periodisches Impulssignal übertragen. Die Impulsdauer codiert dabei den Sollwert für den Antrieb. Die genaue Zuordnung zwischen Impulsdauer und Betriebszustand ist vom jeweiligen Fahrtregler abhängig.
+
+Auf der Leistungsseite schaltet der ESC die Energieversorgung des Motors über elektronische Leistungsschalter. Bei einem Gleichstrommotor kann die mittlere Motorspannung durch Pulsweitenmodulation geregelt werden. Dabei wird die Versorgungsspannung in kurzen Zeitabständen ein- und ausgeschaltet. Das Tastverhältnis beschreibt den Anteil der Einschaltzeit an einer Periode und beeinflusst die mittlere dem Motor zugeführte Spannung. Eine Änderung der mittleren Motorspannung wirkt sich auf die Drehzahl aus. Die tatsächliche Drehzahl hängt zusätzlich von der Motorcharakteristik, der Versorgungsspannung und der mechanischen Belastung ab. Bei einem reversierbaren Fahrtregler kann außerdem die Polarität der Motorspannung umgekehrt werden, sodass sich die Drehrichtung des Motors ändert.
+
+Je nach Bauart und Konfiguration kann ein Fahrtregler weitere Funktionen wie eine Motorbremse, Rückwärtsfahrt oder Schutzmechanismen gegen Überstrom und Unterspannung bereitstellen. Auch die Reaktion auf ein ausbleibendes Steuersignal ist vom Reglermodell abhängig. Ein Fahrtregler kann beispielsweise in einen Neutralzustand wechseln oder den Motor abbremsen. Akustische Signale können Betriebszustände oder Fehler anzeigen, ihre Bedeutung muss jedoch anhand der Angaben des Herstellers beurteilt werden.
 
 === Gleichstrommotor
+Der Gleichstrommotor bildet das zentrale Element des Antriebs. Sein grundlegendes Funktionsprinzip beruht auf der Kraftwirkung auf stromdurchflossene Leiter innerhalb eines Magnetfeldes. Durch die Wechselwirkung zwischen dem Magnetfeld des Stators und dem stromdurchflossenen Rotor entsteht ein Drehmoment, das den Rotor in Bewegung versetzt. Über die mechanische Kraftübertragung des Modellfahrzeugs wird diese Drehbewegung schließlich auf die angetriebenen Räder übertragen.
 
--> Grundprinzip, Umsetzung elektrischer Signale (Spannung), Genauigkeit von Geschwidgkeit (kleine Geschwindgkeit)
+Der Gleichstrommotor ist beim Mad Bull im Bereich der Hinterachse eingebaut und treibt über den Antriebsstrang die beiden Hinterräder an. Die Einbaulage ist in @fig-madbull-motor gezeigt.
+
+#figure(
+  image("../Bilder/Madbull Buggy.jpg", width: 70%),
+  caption: [Unterseite des Tamiya Mad Bull mit dem Gleichstrommotor an der Hinterachse],
+) <fig-madbull-motor>
+
+Da es sich beim Mad Bull um ein 2WD-Fahrzeug handelt, erfolgt der Antrieb über zwei Räder. Die Drehzahl des Motors beeinflusst dabei die Fahrgeschwindigkeit. Die erforderliche elektrische Leistung wird nicht direkt vom Arduino bereitgestellt, sondern über den elektronischen Fahrtregler aus der Energieversorgung des Fahrzeugs gesteuert. Dadurch bleibt die eigentliche Steuerung elektrisch von der Leistungsansteuerung des Motors getrennt.
+
+Der Motor selbst dekodiert kein digitales Steuersignal. Der ESC setzt den empfangenen Sollwert in eine geschaltete Motorspannung um. Während der Einschaltphasen fließt Strom durch die Motorwicklung. Im Magnetfeld entsteht dadurch ein Drehmoment. Mit steigender Drehzahl nimmt die im Motor induzierte Gegenspannung zu, sodass sich zusammen mit der Belastung ein Arbeitspunkt aus Drehzahl und Strom einstellt. Die Drehzahl folgt dem Tastverhältnis deshalb nicht exakt proportional. Bei kleinen Stellwerten kann das Drehmoment zunächst zu gering sein, um Reibung und die Last des Fahrzeugs zu überwinden. Der Motor startet dann erst ab einem Mindestwert. Ohne eine Messung der Raddrehzahl oder Motordrehzahl kann die Steuerung diese Abweichung nicht rückkoppeln.
+
+Servo, Fahrtregler und Gleichstrommotor erfüllen innerhalb der Aktorik unterschiedliche Aufgaben. Während der Servo die Fahrtrichtung über die Lenkung vorgibt, steuert der elektronische Fahrtregler die Leistungszufuhr des Antriebsmotors. Der Gleichstrommotor wandelt die elektrische Energie schließlich in die mechanische Bewegung des Fahrzeugs um. Der fahrzeugseitige Mikrocontroller bildet dabei die Verbindung zwischen der über BLE übertragenen Gesteninformation und den Aktoren. Auf diese Weise können die durch die Gestenerkennung erzeugten Fahrbefehle in eine reale Lenk- beziehungsweise Fahrbewegung umgesetzt werden. 
 
