@@ -61,7 +61,7 @@ Die Kommunikation zwischen den beiden Arduino Nano 33 BLE Sense erfolgt drahtlos
 
 Die Gestenerkennung erfasst Handgesten über eine Kamera und wandelt sie in Steuerbefehle für das Modellfahrzeug um. Jede definierte Geste wird einem bestimmten Befehl zugeordnet. Die Erkennung soll zuverlässig und schnell funktionieren, auch bei unterschiedlichen Lichtverhältnissen, Kameraabständen und Benutzern.
 
-Für die Gestenerkennung wird ein Laptop mit einer Webcam eingesetzt. Die Kamerabilder werden mit Python und MediaPipe verarbeitet. MediaPipe stellt unter anderem vortrainierte Modelle zur Erkennung von Händen bereit #quelle. Für die Zuordnung der Handgesten werden zusätzlich Trainingsbilder verwendet. Wie die Gestenklassifikation technisch umgesetzt wird, ist im Umsetzungskapitel beschrieben.
+Für die Gestenerkennung wird ein Laptop mit einer Webcam eingesetzt. Die Kamerabilder werden mit Python und MediaPipe verarbeitet. MediaPipe stellt unter anderem vortrainierte Modelle zur Erkennung von Händen bereit (quelle). Für die Zuordnung der Handgesten werden zusätzlich Trainingsbilder verwendet. Wie die Gestenklassifikation technisch umgesetzt wird, ist im Umsetzungskapitel beschrieben.
 
 // PRÜFEN: Genauer Zusammenhang zwischen MediaPipe, den Trainingsbildern und dem Klassifikationsmodell.
 // PRÜFEN: Begründung für Laptop statt Arduino/TinyML einmalig in der Systemarchitektur (Nele) ergänzen.
@@ -75,16 +75,16 @@ Für die Fahrzeugsteuerung sind fünf Fahrfunktionen vorgesehen: Vorwärtsfahrt 
     columns: (auto, auto, 1fr),
     align: left,
     table.header([*Befehl*], [*Fahrfunktion*], [*Handgeste*]),
-    [V], [Vorwärtsfahrt], [#pruefen],
-    [L], [Linkskurve], [#pruefen],
-    [R], [Rechtskurve], [#pruefen],
-    [..], [Rückwärtsfahrt], [#pruefen],
-    [S], [Stopp], [#pruefen],
+    [V], [Vorwärtsfahrt], [pruefen],
+    [L], [Linkskurve], [pruefen],
+    [R], [Rechtskurve], [pruefen],
+    [..], [Rückwärtsfahrt], [pruefen],
+    [S], [Stopp], [pruefen],
   ),
   caption: [Zuordnung der Handgesten zu den Fahrbefehlen],
 ) <tab:gesten><tab:gesten>
 
-Die Kamerabilder werden fortlaufend ausgewertet, um die aktuell ausgeführte Geste zu erkennen. Das Ergebnis der Klassifikation bildet die Grundlage für die Auswahl des entsprechenden Steuerbefehls. Wird keine oder keine eindeutige Geste erkannt, wird ein Stoppbefehl ausgegeben(siehe @sec:sicherheitskonzept).
+Die Kamerabilder werden fortlaufend ausgewertet, um die aktuell ausgeführte Geste zu erkennen. Das Ergebnis der Klassifikation bildet die Grundlage für die Auswahl des entsprechenden Steuerbefehls. Wird keine oder keine eindeutige Geste erkannt, wird ein Stoppbefehl ausgegeben(siehe /*@sec:sicherheitskonzept)*/.
 
 Die Aufgabe der Gestenerkennung endet mit der Ausgabe des Steuerbefehls. Dieser erhält einen Zeitstempel und wird an die Fahrzeugsteuerung übergeben. Der Zeitstempel dient als Bezugspunkt für die spätere Untersuchung des zeitlichen Verhaltens. Die anschließende Übertragung und Umsetzung des Befehls wird im entsprechenden Unterkapitel beschrieben.
 
@@ -168,21 +168,21 @@ Testszenarien:
 
 Das Gestensteuerungssystem wird schrittweise entwickelt und geprüft. Planung, Umsetzung und Prüfung der einzelnen Komponenten sollen dabei nachvollziehbar bleiben. Abschließend werden die Zuverlässigkeit und Reaktionsgeschwindigkeit des Systems anhand festgelegter Anforderungen und gezielter Versuche bewertet.
 
-Als Orientierung dient das V-Modell nach VDI/VDE 2206:2021-11 #quelle. Die Richtlinie beschreibt die Entwicklung mechatronischer und cyber-physischer Systeme, bei denen Mechanik, Elektronik und Software zusammenwirken #quelle. Das trifft auch auf das vorliegende Projekt zu, da Bildverarbeitung, Mikrocontroller, Funkkommunikation und Fahrzeugtechnik miteinander verbunden werden. Das V-Modell verknüpft die Entwicklungsphasen mit entsprechenden Prüfungen. Schon beim Entwurf ist damit klar, wie die Anforderungen später geprüft werden.
+Als Orientierung dient das V-Modell nach VDI/VDE 2206:2021-11 (quelle). Die Richtlinie beschreibt die Entwicklung mechatronischer und cyber-physischer Systeme, bei denen Mechanik, Elektronik und Software zusammenwirken (quelle). Das trifft auch auf das vorliegende Projekt zu, da Bildverarbeitung, Mikrocontroller, Funkkommunikation und Fahrzeugtechnik miteinander verbunden werden. Das V-Modell verknüpft die Entwicklungsphasen mit entsprechenden Prüfungen. Schon beim Entwurf ist damit klar, wie die Anforderungen später geprüft werden.
 
-Das V-Modell wird an den Umfang des Demonstratorprojekts angepasst. Übernommen werden vor allem die Phasenstruktur und die Zuordnung von Prüfungen zu den Entwicklungsphasen. Die vollständige Anwendung aller Prozesse der Richtlinie ist nicht vorgesehen. @fig:v-modell zeigt den vereinfachten Projektablauf.
+Das V-Modell wird an den Umfang des Demonstratorprojekts angepasst. Übernommen werden vor allem die Phasenstruktur und die Zuordnung von Prüfungen zu den Entwicklungsphasen. Die vollständige Anwendung aller Prozesse der Richtlinie ist nicht vorgesehen. /*@fig:v-modell*/ zeigt den vereinfachten Projektablauf.
 
 // Platzhalter für die eigene Abbildung <fig:v-modell>
 
-Zu Beginn werden aus der Zielsetzung die Anforderungen an das System abgeleitet. Jede Anforderung erhält eine eindeutige ID und ein möglichst messbares Akzeptanzkriterium (Kapitel #pruefen). Danach wird das System in die beiden Bereiche Gestenerkennung und Fahrzeugsteuerung aufgeteilt. Beide Bereiche werden zunächst getrennt entwickelt und über eine festgelegte Schnittstelle miteinander verbunden. Sicherheitsfunktionen werden bereits beim Systementwurf berücksichtigt.
+Zu Beginn werden aus der Zielsetzung die Anforderungen an das System abgeleitet. Jede Anforderung erhält eine eindeutige ID und ein möglichst messbares Akzeptanzkriterium (Kapitel pruefen). Danach wird das System in die beiden Bereiche Gestenerkennung und Fahrzeugsteuerung aufgeteilt. Beide Bereiche werden zunächst getrennt entwickelt und über eine festgelegte Schnittstelle miteinander verbunden. Sicherheitsfunktionen werden bereits beim Systementwurf berücksichtigt.
 
 Die Komponenten werden nach und nach integriert, bis die gesamte Steuerungskette vom Laptop bis zum Fahrzeug funktioniert. Nach der Integration folgt die Überprüfung und Bewertung des Gesamtsystems.
 
 Die Umsetzung erfolgt inkrementell. Jede Teilfunktion wird direkt nach der Implementierung getestet. So kann beispielsweise die Lenkreaktion des Servos geprüft werden, bevor weitere Komponenten dazukommen. Fehler fallen dadurch früh auf und lassen sich gezielter beheben.
 
-Bei der Prüfung des Systems wird zwischen Verifikation und Validierung unterschieden #quelle. Die Verifikation untersucht, ob das System die festgelegten Anforderungen erfüllt. Die Validierung bewertet dagegen, ob sich das System für den vorgesehenen Einsatzzweck eignet. Beispielsweise gehört die Überprüfung einer Sicherheitsfunktion bei einem Verbindungsabbruch zur Verifikation. Ob sich das Modellfahrzeug im praktischen Einsatz zuverlässig mit Handgesten steuern lässt, ist dagegen eine Frage der Validierung.
+Bei der Prüfung des Systems wird zwischen Verifikation und Validierung unterschieden (quelle). Die Verifikation untersucht, ob das System die festgelegten Anforderungen erfüllt. Die Validierung bewertet dagegen, ob sich das System für den vorgesehenen Einsatzzweck eignet. Beispielsweise gehört die Überprüfung einer Sicherheitsfunktion bei einem Verbindungsabbruch zur Verifikation. Ob sich das Modellfahrzeug im praktischen Einsatz zuverlässig mit Handgesten steuern lässt, ist dagegen eine Frage der Validierung.
 
-Zur Überprüfung dienen Komponenten- und Integrationstests sowie Versuche zur Erkennungsgenauigkeit, Zuverlässigkeit und Reaktionszeit. Untersucht wird auch, ob eine stabilere Gestenerkennung zu einer längeren Reaktionszeit führt. Die Prüfbedingungen und die Auswertung sind im Testkonzept beschrieben (Kapitel #pruefen).
+Zur Überprüfung dienen Komponenten- und Integrationstests sowie Versuche zur Erkennungsgenauigkeit, Zuverlässigkeit und Reaktionszeit. Untersucht wird auch, ob eine stabilere Gestenerkennung zu einer längeren Reaktionszeit führt. Die Prüfbedingungen und die Auswertung sind im Testkonzept beschrieben (Kapitel pruefen).
 
 Entwicklungsentscheidungen und Änderungen werden fortlaufend dokumentiert. Software und Projektdokumente werden mit Git versioniert und in einem gemeinsamen GitHub-Repository verwaltet. Dort liegen neben dem Programmcode auch die Tests, die benötigten Bibliotheken und die Dokumentation. Jede Änderung wird mit Datum gespeichert. So lässt sich später nachvollziehen, mit welcher Version ein Testergebnis entstanden ist.
 
