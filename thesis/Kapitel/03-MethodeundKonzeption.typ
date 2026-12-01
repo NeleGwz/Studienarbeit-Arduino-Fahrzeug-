@@ -44,18 +44,15 @@ Die Fahrzeugsteuerung setzt die übermittelten Fahrbefehle in Steuersignale für
 
   [*Steuerbefehl*], [*Fahrmanöver*], [*Servo*], [*Fahrtregler*],
 
-  [Noch festzulegen], [Vorwärtsfahrt], [Wert ergänzen], [Wert ergänzen],
-  [Noch festzulegen], [Rückwärtsfahrt], [Wert ergänzen], [Wert ergänzen],
-  [Noch festzulegen], [Linkskurve], [Wert ergänzen], [Wert ergänzen],
-  [Noch festzulegen], [Rechtskurve], [Wert ergänzen], [Wert ergänzen],
-  [Noch festzulegen], [Stopp], [Wert ergänzen], [Wert ergänzen],
+  [Forward (F)], [Vorwärtsfahrt], [80], [1630],
+  [Backward (B)], [Rückwärtsfahrt], [80], [1450],
+  [Left (L)], [Linkskurve], [60], [1630 | 1450],
+  [Right (R)], [Rechtskurve], [120], [1630 | 1450],
+  [Background (B)], [Stopp], [80], [1500],
 )
 
 == Kommunikation
 Die Kommunikation zwischen den beiden Arduino Nano 33 BLE Sense erfolgt drahtlos über Bluetooth Low Energy (BLE). Der Arduino, der die Kamerabilder auswertet, sendet den daraus abgeleiteten Fahrbefehl an den zweiten Arduino. Dieser empfängt den Befehl und setzt ihn über die Fahrzeugsteuerung um. Übertragen wird somit der Fahrbefehl und nicht das vollständige Kamerabild.
--> Bluetooth Low Energy
--> Sender- und Empfänger
--> Übertragene Daten
 
 == Konzept der Gestenerkennung (Audrey)
 
@@ -89,6 +86,7 @@ Die Kamerabilder werden fortlaufend ausgewertet, um die aktuell ausgeführte Ges
 Die Aufgabe der Gestenerkennung endet mit der Ausgabe des Steuerbefehls. Dieser erhält einen Zeitstempel und wird an die Fahrzeugsteuerung übergeben. Der Zeitstempel dient als Bezugspunkt für die spätere Untersuchung des zeitlichen Verhaltens. Die anschließende Übertragung und Umsetzung des Befehls wird im entsprechenden Unterkapitel beschrieben.
 
 == Sicherheitskonzept (Nele)
+Zur Gewährleistung der Betriebssicherheit werden mehrere Schutzmaßnahmen umgesetzt. Ein Not-Aus-Taster ermöglicht es, das Fahrzeug jederzeit unmittelbar anzuhalten. Zusätzlich wird bei einem Kommunikationsverlust zwischen den beiden Systeminstanzen, dem Arduino des Fahrzeugs und dem Arduino der Kamera, ein Stoppverfahren eingeleitet. Dabei werden Bremsbefehle aktiviert und die Motoren in eine neutrale Stellung gebracht, sodass unbeabsichtigte Fahrbewegungen vermieden werden. Durch diese Maßnahmen soll sichergestellt werden, dass das Fahrzeug auch bei einem Systemfehler oder Kommunikationsausfall in einen sicheren Betriebszustand übergeht. Dadurch sollen unbeabsichtigte Fahrbewegungen vermieden und sichere Betriebszustände auch bei Fehlern oder Kommunikationsausfällen gewährleistet werden.
 -> Not-Aus-Taster
 -> Stopp bei Kommunikationsverlust (2.Instanzen -> Ardunio Auto + Ardunio Kamera)
 -> Bremsen und Neutrale Motorstellung
