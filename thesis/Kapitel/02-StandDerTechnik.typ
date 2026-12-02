@@ -30,45 +30,55 @@ Für die gestenbasierte Steuerung des Modellfahrzeugs ist daher das zeitliche Zu
 
 == Gestenerkennung
 
--> Begriff und Einordnung
--> Bedeutung für die Mensch-Maschine-Interaktion
--> Grundlegender Ablauf einer Gestenerkennung
+Unter Gestenerkennung versteht man die automatische Erfassung und Interpretation bedeutungstragender menschlicher Gesten. Diese können durch verschiedene Körperteile wie Hände, Arme, Kopf oder Gesicht ausgeführt werden und dienen der Übermittlung von Informationen oder der Interaktion mit der Umgebung @mitraGestureRecognitionSurvey2007[S. 311]. Ziel der automatisierten Handgestenerkennung ist es, menschliche Gesten als Eingangsinformationen zu erfassen, zu verarbeiten und in entsprechende Steuerbefehle für technische Systeme umzuwandeln @rautarayVisionBasedHand2015[S. 3].
+
+Handgesten stellen eine Form der nonverbalen Kommunikation dar und können als alternative Eingabemöglichkeit in der Mensch-Maschine-Interaktion (Human-Computer Interaction, HCI) eingesetzt werden. Gestenbasierte Schnittstellen können dabei eine natürliche und intuitive Interaktion zwischen dem Menschen und einem technischen System unterstützen @rautarayVisionBasedHand2015[S. 2]. Anwendungsbereiche der Handgestenerkennung sind beispielsweise die Robotik, die Gebäudeautomation und die Interaktion mit virtuellen Umgebungen @oudahHandGestureRecognition2020[S. 1–2].
+
+Grundsätzlich lassen sich Handgesten in statische und dynamische Gesten unterteilen. Während statische Gesten durch eine bestimmte Handhaltung und Fingerkonfiguration charakterisiert werden, zeichnen sich dynamische Gesten durch einen zeitlichen Bewegungsverlauf aus @oudahHandGestureRecognition2020[S. 1] @rautarayVisionBasedHand2015[S. 7]. Bei der Erkennung statischer Gesten steht somit die räumliche Konfiguration der Hand im Vordergrund, während bei dynamischen Gesten zusätzlich der zeitliche Verlauf der Bewegung berücksichtigt werden muss @mitraGestureRecognitionSurvey2007[S. 311–312]. Im Rahmen der vorliegenden Arbeit liegt der Schwerpunkt auf der Erkennung statischer Handgesten zur Steuerung eines Modellfahrzeugs.
 
 === Kamerabasierte Gestenerkennung
 
--> Aufnahme der Bilddaten durch eine RGB-Kamera
--> Bildvorverarbeitung
--> Herausforderungen
-   - Beleuchtung
-   - Hintergrund
-   - Verdeckung der Hand
-   - unterschiedliche Nutzer
+Bei der kamerabasierten Gestenerkennung werden Handgesten berührungslos mithilfe einer Kamera erfasst. Im Gegensatz zu sensorbasierten Verfahren sind keine am Körper getragenen Sensoren erforderlich @oudahHandGestureRecognition2020[S. 2–4]. Die aufgenommenen RGB-Bilder bestehen aus einzelnen Bildpunkten (Pixeln), deren Farbinformationen durch die Farbkomponenten Rot, Grün und Blau dargestellt werden @jaehneDigitaleBildverarbeitungUnd2024[S. 60–62, 206–207].
 
-=== Handerkennung und Landmark-Modelle
+Der grundlegende Ablauf umfasst die Bildaufnahme, Bildvorverarbeitung, Merkmalsextraktion und Klassifikation @rautarayVisionBasedHand2015[S. 9–11]. Bei der Vorverarbeitung können die Bildgröße durch Skalierung angepasst und relevante Bildbereiche durch Zuschneiden ausgewählt werden @jaehneDigitaleBildverarbeitungUnd2024[S. 266–267] @yangSmartControlHome2023[S. e2176607-632]. Anschließend werden relevante Bildmerkmale ausgewertet und die Handgeste einer Gestenklasse zugeordnet.
 
--> Lokalisierung der Hand im Bild
--> Hand-Landmarks
--> Beschreibung der 21 Referenzpunkte
--> Vorteile gegenüber klassischer Bildklassifikation
+Die Erkennungsleistung kamerabasierter Verfahren hängt unter anderem von den Beleuchtungsverhältnissen und dem Hintergrund ab @rautarayVisionBasedHand2015[S. 6, 10–11]. Auch der Abstand zur Kamera beeinflusst die Größe der abgebildeten Hand und kann sich auf die Klassifikationsleistung auswirken @jaehneDigitaleBildverarbeitungUnd2024[S. 98–99] @zhsatybaldinaDevelopmentAlgorithmAbnormal2021[S. 5–6]. Weitere Herausforderungen ergeben sich durch die Orientierung der Hand, die Verdeckung einzelner Finger und individuelle Unterschiede in der Gestenausführung @yangSmartControlHome2023[S. e2176607-637, e2176607-642].
 
-=== Ableitung von Gesten
+=== Verfahren zur Gestenerkennung
 
--> Auswertung der Landmark-Positionen
--> Definition von Gesten
--> Zuordnung einer Handhaltung zu einem Steuerbefehl
--> Beispiel aus dem Projekt
+// Markerbasierte Gestenerkennung
+// Regelbasierte Gestenerkennung
+// Landmarkbasierte Gestenerkennung am Beispiel von MediaPipe
+// Lernbasierte Gestenerkennung mittels Bildklassifikation
+// Grundlegende Unterschiede sowie Vor- und Nachteile
 
-=== Künstliche Intelligenz
+=== Grundlagen des maschinellen Lernens
 
--> Unterschied KI, Deep Learning und Maschinelles Lernen -> Zusammenhang
+// Einordnung von künstlicher Intelligenz
+// Machine Learning und Deep Learning
+// Überwachtes Lernen (Supervised Learning)
+// Grundlagen künstlicher neuronaler Netze
+// Trainings-, Validierungs- und Testdaten
+// Inferenz eines trainierten Modells
 
-=== Tiny Maschine Learning
+=== Lernbasierte Bildklassifikation
 
--> Definiton, Ausführung neuronaler Netze auf Mikrocontrollern, TensorFlow Lite, Vorteile, Einschränkungen (aktuelle Forschungslage)
+// Grundprinzip der Bildklassifikation
+// Convolutional Neural Networks (CNN)
+// Extraktion von Bildmerkmalen
+// Transfer Learning
+// Vortrainierte Modelle, z. B. MobileNet (noch überprüfen)
+// Zuordnung von Bildern zu Gestenklassen
+// Konfidenz der Klassifikation
 
-=== Convolutional Neural Network
+=== Tiny Machine Learning (TinyML)
 
--> Grundlage neuronale Netze, Bildmerkmalsextraktion, Klassifikationen von Gesten
+// Definition und Einordnung
+// Ausführung trainierter Modelle auf Mikrocontrollern
+// Ressourcenbeschränkungen: RAM, Flash und Rechenleistung
+// Modelloptimierung und Quantisierung
+// Vorteile und technische Einschränkungen
+// Abgrenzung zur Modellausführung auf einem Laptop
 
 == OV7675-Kamera (Audrey)
 
