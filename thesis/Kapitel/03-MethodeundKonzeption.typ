@@ -145,22 +145,28 @@ Abschließend werden die Ergebnisse der einzelnen Versuchsreihen mit der Referen
 
 
 == Testkonzept zur Forschungsfrage 2 (Nele)
-Ziel: Bewertung der Fahrzeugsteuerung
-Testkriterien: 
-- Reaktionszeit
-- Zuverlässigkeit der Bluetooth-Verbindung
-- Korrekte Umsetzung der Fahrbefehle 
-- Zeit / Weg von Signal Stopp bis Halten
-- Funktion Not-Aus
-- Stabilität des Gesamtsystems
-Testszenarien: 
-1. Vorwärtsfahrt
-2. Rückwärtsfahrt
-3. Linkskurve
-4. Rechtskurve
-5. Stopp
-6. Not-Aus während der Fahrt
-7. Kleiner Parkour mit verschiedenen Verhalten / Befehlen
+-> nochmal überarbeiten
+Die zweite Forschungsfrage untersucht, wie zuverlässig und reaktionsschnell erkannte Gesten in Fahrbefehle für das Modellfahrzeug umgesetzt werden können. Dabei wird nicht nur die Bluetooth-Kommunikation betrachtet, sondern die vollständige Steuerkette vom Erkennungsergebnis bis zur Umsetzung am Fahrzeug. Je nach Messaufbau setzt sich die Ende-zu-Ende-Latenz aus der Verarbeitungszeit der Gestenerkennung, der Übergabe an den Sender-Arduino, der Funkübertragung, der Verarbeitung auf dem Empfänger und der Aktualisierung von Motor beziehungsweise Servo zusammen.
+
+Die zentrale Untersuchungsgröße ist die Ende-zu-Ende-Latenz zwischen der Ausgabe eines Fahrbefehls und der bestätigten Umsetzung am Fahrzeug. Zusätzlich werden die Antwortzeit der Kommunikation, die Arduino-Verarbeitungszeit und die Zeit bis zur sichtbaren beziehungsweise messbaren Fahrzeugreaktion erfasst. Die tatsächliche Messbarkeit dieser Zeitabschnitte hängt vom verwendeten Aufbau ab. Daher werden die Messgrößen getrennt ausgewiesen, damit die Ende-zu-Ende-Latenz nicht mit der reinen Bluetooth-Rundlaufzeit verwechselt wird.
+
+Die Fahrzeugbefehle werden in einer festgelegten Folge wiederholt übertragen: Vorwärts, Stopp, Links, Stopp, Rechts, Stopp, Rückwärts und Stopp. Jeder Befehl erhält eine eindeutige Sequence-ID. Das Webprogramm sendet die Befehlsnachricht im Format `CMD;<id>;<befehl>;<Sendezeit>` über die serielle Verbindung an den Sender-Arduino. Dieser leitet den Befehl über BLE an den Fahrzeug-Arduino weiter. Nach der Verarbeitung sendet der Fahrzeug-Arduino eine Antwort im Format `ACK;<id>;<befehl>;EXECUTED;<Verarbeitungszeit_us>` zurück. Über die Sequence-ID werden gesendeter Befehl und Antwort eindeutig zugeordnet.
+
+Die Antwortzeit zwischen dem Absenden eines Befehls und dem Empfang des ACK stellt die Rundlaufzeit der Kommunikation dar. Sie wird als mittlere Antwortzeit und als 95-Perzentil der Antwortzeiten ausgewertet. Das 95-Perzentil beschreibt dabei die Laufzeit, die in mindestens 95 Prozent der Messungen nicht überschritten wird. Die Arduino-Verarbeitungszeit wird gesondert ausgewertet. Damit lässt sich feststellen, ob eine erhöhte Gesamtantwortzeit eher durch die Funkübertragung, die serielle Schnittstelle oder die Verarbeitung auf dem Mikrocontroller verursacht wird.
+
+Für die Vergleichbarkeit werden ein festgelegter Abstand und definierte Szenarien festgelegt. Soweit baulich möglich, werden mindestens die Abstände unmittelbar am Fahrzeug, im mittleren Reichweitenbereich und nahe der praktischen Grenze berücksichtigt. Zusätzlich werden eine störungsarme Referenzumgebung, eine Umgebung mit anderen Funkquellen und gegebenenfalls Hindernissen sowie ein realer Fahrversuch auf dem vorgesehenen kleinen Parkour untersucht. Der Abstand, das Szenario, die Befehlsfolge und die Anzahl der Wiederholungen werden für jede Messreihe dokumentiert. Alle Einstellungen bleiben innerhalb einer Versuchsreihe möglichst unverändert, sodass sich die Wirkung eines einzelnen Einflussfaktors auswerten lässt.
+
+Als Fehlmessung gilt eine Nachricht, die nicht innerhalb des eingestellten ACK-Timeouts beantwortet wird, eine Antwort mit falscher Sequence-ID oder einem unerwarteten Befehl sowie eine vom Fahrzeug nicht ausgeführte oder falsch ausgeführte Fahrfunktion. Mehrere Timeout-Meldungen bei aufeinanderfolgenden Befehlen werden ebenso als Kommunikationsausfall dokumentiert wie Verbindungsabbrüche. Die Erkennungsqualität der Gesten wird nicht in diesem Testkonzept neu bewertet, da sie Gegenstand des Testkonzepts zur Forschungsfrage 1 ist. Für die Gesamtbewertung werden jedoch erkannte Gesten beziehungsweise vorgegebene Fahrbefehle aus derselben Steuerkette verwendet.
+
+In jeder Messreihe wird die Befehlsfolge wiederholt ausgeführt, bis die eingestellte Anzahl der Befehle erreicht ist. Das Intervall zwischen zwei Befehlen und das ACK-Timeout werden vor Beginn festgelegt. Bei einem Timeout wird der Vorgang protokolliert und mit der nächsten Messung fortgesetzt. Das Stoppen des Testlaufs sendet zusätzlich den Stoppbefehl, um das Fahrzeug in einen definierten ruhenden Zustand zu versetzen. Diese Softwarefunktion ersetzt keinen Hardware-Not-Aus.
+
+Ergänzend werden Stoppreaktion und Sicherheitsverhalten untersucht. Dazu wird während einer Vorwärtsfahrt ein Stoppbefehl beziehungsweise ein Not-Aus ausgelöst. Gemessen wird die Verzögerung vom empfangenen Stopp- beziehungsweise Not-Aus-Signal bis zum Stillstand des Fahrzeugs. Bei einem Kommunikationsverlust wird geprüft, ob das definierte Stoppverfahren ausgelöst wird. Für einen praktischen Fahrversuch wird ein kleiner Parkour mit Vorwärtsfahrt, Kurven, Richtungswechseln und angeordneten Stoppbedingungen verwendet. Damit werden nicht nur einzelne Funksignale, sondern die Wiederholbarkeit der Fahrzeugreaktion im realen Einsatz bewertet.
+
+Die Browser-Auswertung erfasst laufend gesendete Befehle, erfolgreiche Antworten, mittlere und maximale Antwortzeiten, das Antwortzeit-95-Perzentil, Timeouts und Fehlbefehle. Eine Messreihe gilt nach der festgelegten Browser-Auswertung als bestanden, wenn mindestens 95 Prozent der Befehle erfolgreich ausgeführt werden, das 95-Perzentil der Antwortzeit höchstens 100 Millisekunden beträgt und kein Fehlbefehl erkannt wird. Diese Grenzwerte beziehen sich auf die gemessene Rundlaufzeit des Kommunikationsprotokolls. Für die Aussage zur Ende-zu-Ende-Reaktionszeit werden zusätzlich die Verarbeitungszeit der Gestenerkennung und gegebenenfalls die mechanische Reaktionszeit des Fahrzeugs berücksichtigt.
+
+Die Einzelmessungen werden als CSV-Datei exportiert. Sie enthalten unter anderem Sequence-ID, Befehl, Entfernung, Szenario, Sendezeit, Antwortzeit, Arduino-Verarbeitungszeit und Ergebnisstatus. Das Auswertungsprogramm erstellt zusätzliche Auswertungen nach Befehl, Entfernung und Szenario sowie eine Liste fehlgeschlagener Befehle. Dabei werden auch doppelte Sequence-IDs und ungültige Befehle erkannt. Durch diese Struktur lässt sich unterscheiden, ob ein Fehler bei einer bestimmten Fahrfunktion, in einem bestimmten Reichweitenbereich oder unter einer bestimmten Störbedingung gehäuft auftritt.
+
+Die zweite Forschungsfrage wird abschließend anhand der Erfolgsquote, der Antwort- und Ende-zu-Ende-Latenz, der Reichweitenstabilität, der Störanfälligkeit und der Stoppreaktion bewertet. Reicht die gemessene Reaktionsgeschwindigkeit für eine kontrollierbare Fahrzeugsteuerung aus und bleiben Befehle bei zunehmendem Abstand beziehungsweise unter Störeinfluss zuverlässig eindeutig, kann die Umsetzung als zuverlässig und reaktionsschnell bewertet werden. Andernfalls werden die Grenzwerte des stabilen Betriebs und erforderliche Verbesserungen der Erkennung, Kommunikation oder Fahrzeugsoftware dokumentiert.
 
 = Methodisches Vorgehen (Audrey) 
 

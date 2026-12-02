@@ -73,7 +73,7 @@ Im Mittelpunkt steht die Untersuchung der Robustheit des Gestenerkennungssystems
 
 === Teilforschungsfrage B: Fahrzeugsteuerung und Echtzeitverhalten
 #quote[
-Wie zuverlässig und reaktionsschnell können erkannte Gesten in Fahrbefehle für ein Modellfahrzeug umgesetzt werden?
+Wie wirken sich Reichweite, Funkstörungen und Befehlsverarbeitung auf die Zuverlässigkeit, Latenz und Sicherheit der Übertragung erkannter Gesten in Fahrbefehle für ein Modellfahrzeug aus?
 ]
 
 Hierbei wird die gesamte Steuerungskette von der Erkennung eines Steuerbefehls über die Bluetooth-Übertragung bis zur Ansteuerung der Fahrzeugaktoren untersucht. Neben der Gesamtlatenz werden die einzelnen Teilstrecken analysiert, um mögliche Engpässe zu identifizieren. Zusätzlich wird bewertet, wie zuverlässig Steuerbefehle übertragen und ausgeführt werden und wie sich das System bei Kommunikationsstörungen oder Fehlerfällen verhält.
