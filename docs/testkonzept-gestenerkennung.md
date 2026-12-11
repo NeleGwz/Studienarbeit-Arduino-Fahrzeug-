@@ -1,219 +1,137 @@
-# Testkonzept Gestenerkennung (FF1) – schlanke Version
+# Testkonzept Gestenerkennung (Teilforschungsfrage A)
 
-> **Status:** geplant – noch nichts durchgeführt.
-> Platzhalter: `[OFFEN]` = noch festzulegen, `[ERGÄNZEN]` = Information fehlt.
+> **Stand:** 11.12.2026 – Tests durchgeführt am 06.12. und 07.12.2026.
+> Dieses Dokument beschreibt das **tatsächlich umgesetzte** Testkonzept. Abweichungen vom ursprünglichen Plan stehen in Abschnitt 7.
+> Platzhalter: `[ERGÄNZEN]` = Information fehlt noch.
 
-**Gegenstand:** Gestenerkennung von der Kamera bis zum ausgegebenen Steuerbefehl an der seriellen Schnittstelle.
-**Nicht Gegenstand:** Reaktionszeit, BLE-Verbindung, Fahrzeugverhalten (→ FF2).
+**Gegenstand:** Gestenerkennung von der Kamera bis zum ermittelten Steuerbefehl.
+**Nicht Gegenstand:** Übertragung an den Arduino, BLE-Verbindung, Fahrzeugverhalten (→ Teilforschungsfrage B).
 
 ---
 
-## 1. Versuchsplan
+## 1. Untersuchtes System
 
-P1/P2 = Projektmitglieder (im Training enthalten), P3 = nicht im Training enthalten.
-
-| Session | Reihe | Bedingung | Licht | Abstand | Personen |
-|---|---|---|---|---|---|
-| R0 | Referenz | – | normal | 60 cm | P1, P2 |
-| A1 | Licht | schwach | schwach | 60 cm | P1, P2 |
-| A2 | Licht | Gegenlicht | Gegenlicht | 60 cm | P1, P2 |
-| B1 | Abstand | nah | normal | 30 cm | P1, P2 |
-| B2 | Abstand | fern | normal | 90 cm | P1, P2 |
-| C1 | Person | fremd | normal | 60 cm | P3 |
-
-- Pro Session: 5 Gesten × 20 + „keine“ × 10 = **110 Versuche**, zufällige Reihenfolge (≈ 8–10 min).
-- Gesamt: 11 Sessions ≈ 2 h reine Testzeit → ein Testtag.
-- Reihe C: Vergleich R0 (P1/P2) mit C1 (P3).
-- „keine“ = Hand entspannt im Bild oder beliebige andere Handbewegung. Prüft, ob ungewollt Fahrbefehle ausgegeben werden.
-- Es wird jeweils nur ein Faktor gegenüber der Referenz verändert.
+| Komponente | Umsetzung |
+|---|---|
+| Kamera | Laptop-interne Webcam |
+| Plattform | Browser-Anwendung (HTML/JavaScript), lokal gestartet über `server.py` |
+| Klassifikation | Edge-Impulse-Bildklassifikator (WebAssembly), Eingabe 96 × 96 Pixel, ca. 150 ms pro Bild (≈ 6–7 Bilder/s) |
+| Modellklassen | `forward`, `backward`, `left`, `right`, `background`, `unknown` |
+| Training | Trainingsbilder ausschließlich von den beiden Projektmitgliedern (T1, T2) |
+| Schwelle | Ein Ergebnis gilt als gültig ab Konfidenz ≥ 0,80 |
+| Entprellung | Befehl wird erst nach 3 gleichen gültigen Ergebnissen gesendet |
 
 ### Gesten und Befehle
 
-| Befehl | Fahrfunktion | Handgeste |
-|---|---|---|
-| V | Vorwärtsfahrt | [ERGÄNZEN] |
-| L | Linkskurve | [ERGÄNZEN] |
-| R | Rechtskurve | [ERGÄNZEN] |
-| G | Geradeausfahrt | [ERGÄNZEN] |
-| S | Stopp | [ERGÄNZEN] |
+| Befehl | Fahrfunktion | Modellklasse | Handgeste |
+|---|---|---|---|
+| F | Vorwärts | `forward` | [ERGÄNZEN] |
+| B | Rückwärts | `backward` | [ERGÄNZEN] |
+| L | Links | `left` | [ERGÄNZEN] |
+| R | Rechts | `right` | [ERGÄNZEN] |
+| S | Stopp | `background` | keine Geste (leere Szene) |
 
-[OFFEN: Befehlsliste final? Geradeausfahrt oder Rückwärtsfahrt?]
-
----
-
-## 2. Herstellung der Bedingungen
-
-| Größe | Herstellung | Dokumentation |
-|---|---|---|
-| Raum | immer derselbe Raum, Rollos zu | im Protokoll |
-| Licht normal | Deckenlicht an | Foto vom Aufbau |
-| Licht schwach | Deckenlicht aus, nur definierte Lampe an fester Stelle (von der Person weg gerichtet) | Foto vom Aufbau |
-| Gegenlicht | dieselbe Lampe (oder Fenster) hinter der Person, Richtung Kamera | Foto vom Aufbau |
-| Lux-Wert (optional) | Handy-App, immer dasselbe Handy, an der Handposition | nur als Relativwert angeben |
-| Abstand | Klebeband-Markierungen bei 30 / 60 / 90 cm, gemessen Kameralinse → Handfläche (Zollstock) | im Protokoll |
-| Kamera | Laptop an markierter Stelle, gleicher Bildschirmwinkel; Auflösung/Bildrate fest im Skript | [ERGÄNZEN: Webcam-Modell, Auflösung, Bildrate] |
-| Hintergrund | ruhige Wand, unverändert | Foto |
-| Kleidung | lange Ärmel, keine Uhr/kein Schmuck an der Gestenhand | im Protokoll |
-| Gestenhand | immer dieselbe Hand [OFFEN: rechts/links] | im Protokoll |
-
-Kein Luxmeter vorhanden → Reproduzierbarkeit über festen Aufbau + Fotos. Wird in der Arbeit als Einschränkung genannt.
+Hinweis: Liegt die Konfidenz unter 0,80 oder wird `unknown` erkannt, sendet das System **keinen neuen Befehl**; der zuletzt gesendete Befehl bleibt aktiv.
 
 ---
 
-## 3. Ablauf eines Einzelversuchs
+## 2. Testumgebung
 
-**Rollen:** Testperson führt die Gesten aus, Versuchsleitung startet das Skript und notiert Auffälligkeiten.
-
-| Zeit ab Ansage | Was passiert | Gewertet? |
-|---|---|---|
-| 0 s | Skript zeigt Soll-Geste auf dem Bildschirm; Hand in Ruheposition außerhalb des Bildes | – |
-| 0–1 s | Person bildet die Geste (Übergang) | nein |
-| 1–2 s | Person hält die Geste (**Bewertungsfenster**) | ja |
-| ab 2 s | Hand zurück in Ruheposition → nächster Versuch | – |
-
-### Wertung (Mehrheitsentscheid über alle Bilder im Fenster)
-
-- **korrekt:** Soll-Klasse in ≥ 60 % der Bilder
-- **falsch:** Mehrheit ist eine andere gültige Geste
-- **nicht erkannt:** Mehrheit „keine“ oder keine Klasse erreicht die Schwelle
-- Bei Soll = „keine“: korrekt, wenn Mehrheit „keine“
-
-Fenster (1–2 s) und Schwelle (60 %) sind Vorschläge → im Vorversuch prüfen, dann **vor dem Testtag festlegen**. [OFFEN]
-
-**Wichtig:** Gewertet wird das **Roh-Ergebnis des Klassifikators**, nicht der ausgegebene Befehl. Da bei fehlender Erkennung ebenfalls „S“ ausgegeben wird, würde sonst jeder Fehlschlag bei Soll = S als korrekt zählen.
-
-### Ground Truth
-
-- Das Skript fordert die Geste an und schreibt Soll und Ist automatisch in die CSV.
-- Die Versuchsleitung notiert nur Auffälligkeiten mit Versuchsnummer (z. B. falsche Geste gezeigt, Hand halb im Bild).
-
-### Sonderfälle
-
-| Fall | Umgang |
+| Größe | Umsetzung |
 |---|---|
-| Übergang zwischen Gesten | durch Vorlauf (0–1 s) und Ruheposition ausgeschlossen |
-| Flackernde Ergebnisse | durch Mehrheitsentscheid abgefangen |
-| Hand halb im Bild, falsche Geste gezeigt | in `bemerkung` markieren, **nicht löschen** |
-| Technischer Fehler (Kamera hängt, Absturz) | einziger Ausschlussgrund; Anzahl ausgeschlossener Versuche angeben |
+| Ort | privat, an beiden Testtagen derselbe Aufbau |
+| Licht normal | Raumbeleuchtung |
+| Licht schwach | reduzierte Beleuchtung (kein Messwert, kein Luxmeter vorhanden) |
+| Abstand | 30 cm (Referenz) und 60 cm, gemessen Kamera → Hand |
+| Kamera | Laptop an fester Position |
+| Gestenhand | rechts |
+| Software | unverändert zwischen den Testtagen |
 
 ---
 
-## 4. Datenformat und Ablage
+## 3. Versuchsplan (durchgeführt)
 
-### CSV – eine Zeile pro Versuch
-
-| Spalte | Inhalt |
-|---|---|
-| `session_id` | z. B. `2026-12-10_A1_P1` |
-| `trial_id` | laufende Nummer 1–110 |
-| `zeitstempel` | ISO 8601 mit ms (Zeitpunkt der Ansage) |
-| `reihe` | R0, A, B, C |
-| `bedingung` | normal, schwach, gegenlicht, 30cm, 90cm, fremd |
-| `person` | P1, P2, P3 |
-| `soll` | V, L, R, G, S, keine |
-| `ist_roh` | Mehrheitsklasse des Klassifikators (inkl. „keine“) |
-| `ist_befehl` | tatsächlich ausgegebener Befehl |
-| `anteil_mehrheit` | Anteil der Bilder mit der Mehrheitsklasse im Fenster |
-| `status` | korrekt / falsch / nicht_erkannt |
-| `bemerkung` | leer oder Auffälligkeit / `technik` |
-| `git_commit` | Kurz-Hash des Softwarestands |
-
-Beispielzeilen (nur Format, **keine Messwerte**):
-
-```csv
-session_id,trial_id,zeitstempel,reihe,bedingung,person,soll,ist_roh,ist_befehl,anteil_mehrheit,status,bemerkung,git_commit
-2026-12-10_A1_P1,1,2026-12-10T14:02:11.250,A,schwach,P1,L,L,L,0.93,korrekt,,a1b2c3d
-2026-12-10_A1_P1,2,2026-12-10T14:02:15.760,A,schwach,P1,S,keine,S,0.70,nicht_erkannt,,a1b2c3d
-```
-
-### Testtag-Protokoll (Markdown)
-
-Einmalig: Datum, Raum, Webcam + Einstellungen, Git-Tag, Bewertungsfenster, Schwelle.
-
-| Session | Uhrzeit | Lichtaufbau | Foto | Handy-Lux (optional) | Abstand | Hand | Auffälligkeiten |
+| Session | Bedingung | Licht | Abstand | Person | Gruppe | Bewertungsfenster | Versuche |
 |---|---|---|---|---|---|---|---|
-| R0_P1 | | | | | | | |
+| R0 | Referenz | normal | 30 cm | T1 | im Training | 1 s | 50 |
+| R0 | Referenz | normal | 30 cm | T2 | im Training | 2 s | 50 |
+| A1 | Licht | schwach | 30 cm | T1 | im Training | 2 s | 50 |
+| B2 | Abstand | normal | 60 cm | T2 | im Training | 2 s | 50 |
+| R0 | Referenz | normal | 30 cm | E1 | extern | 1 s | 25 (unvollständig) |
+| R0 | Referenz | normal | 30 cm | E2 | extern | 1 s | 21 (unvollständig) |
+| | | | | | | **Summe** | **246** |
 
-### Ablage im Repository
-
-```
-tests/gesten/
-  testplan.md            ← Plan + Erfüllungskriterium, VOR dem Test committen
-  testskript.py
-  protokoll_JJJJ-MM-TT.md
-  daten/JJJJ-MM-TT_<Session>_<Person>.csv
-  fotos/
-auswertung/
-  auswertung_gesten.py
-  ergebnisse/            ← Tabellen + PDFs für Typst
-```
-
-- Vor dem Testtag Git-Tag setzen (z. B. `testversion-1.0`), danach Code nicht mehr ändern.
-- Rohdaten nie von Hand bearbeiten.
-- Zuordnung Pseudonym → Person nicht ins Repo.
+- Pro vollständiger Session: F, B, L, R und „keine Geste“ je 10-mal in zufälliger Reihenfolge.
+- In der CSV ist Session B2 als `90cm` gespeichert; tatsächlich wurde bei **60 cm** getestet. Die Auswertung korrigiert das.
 
 ---
 
-## 5. Auswertung
+## 4. Ablauf eines Einzelversuchs
 
-### Kennzahlen
+Das Testprogramm (Testkonzept A in der Weboberfläche) fordert die Gesten automatisch an.
 
-| Kennzahl | Berechnung | Hinweis |
+| Phase | Dauer | Gewertet |
 |---|---|---|
-| Genauigkeit gesamt / je Bedingung / je Person | korrekt ÷ alle Versuche | Hauptkennzahl, mit 95-%-Konfidenzintervall (Wilson) |
-| Genauigkeit je Geste | korrekt ÷ Versuche dieser Geste | nur Tendenz (n = 20 je Bedingung) |
-| Fehlklassifikationsrate | falsch ÷ alle | |
-| Rate nicht erkannt | nicht_erkannt ÷ alle | |
-| Precision je Klasse | korrekt als X ÷ alle als X erkannten | v. a. für V relevant |
-| Gefährliche Fehlausgaben | Soll S/keine, aber Befehl V/L/R/G | sicherheitsrelevant |
+| Ansage der Soll-Geste, Geste bilden | 2 s | nein |
+| Halten (Bewertungsfenster) | 1 s bzw. 2 s | ja |
+| Hand runter, Ansage der nächsten Geste | 2 s | nein |
 
-### Darstellung
+**Bewertung (Mehrheitsentscheid über alle Bilder im Bewertungsfenster):**
 
-- Kennzahlentabelle je Bedingung
-- Balkendiagramm Genauigkeit je Bedingung mit Fehlerbalken und Linie bei 85 %
-- Konfusionsmatrix (Soll × Ist, inkl. „keine“)
-
-Erzeugt durch `auswertung/auswertung_gesten.py`.
-
-### Erfüllungskriterium (vor dem Test festlegen)
-
-Bewertet wird die Gesamtgenauigkeit über R0, A1, A2, B1, B2 (P1/P2):
-
-- **erfüllt:** untere Grenze des 95-%-Konfidenzintervalls ≥ 85 %
-- **tendenziell erfüllt:** Mittelwert ≥ 85 %, Konfidenzintervall reicht darunter
-- **nicht erfüllt:** Mittelwert < 85 %
-
-Zusätzlich: jede einzelne Bedingung < 85 % benennen. P3 getrennt berichten. 95 % = Zielwert, keine Obergrenze. [OFFEN: mit Anforderungskapitel abgleichen]
-
-### Einschränkungen
-
-- nur drei Personen, zwei davon im Training
-- Licht nicht absolut gemessen, nur über festen Aufbau beschrieben
-- ein Raum, eine Kamera, ein Hintergrund
-- nur ein Faktor je Reihe variiert → Wechselwirkungen unbekannt
-- statisch gehaltene Gesten, nicht Bedienung während der Fahrt
-
-### Abgrenzung zu FF2
-
-FF1 endet beim Schreiben des Befehls auf die serielle Schnittstelle. Alles danach (BLE, Fahrzeug, Gesamtreaktionszeit) gehört zu FF2.
+- Jedes Bild wird einer Klasse zugeordnet: F, B, L, R, keine (`background`) oder **unsicher** (Konfidenz < 0,80 oder `unknown`).
+- **korrekt:** Die Soll-Klasse erreicht mindestens 60 % der Bilder.
+- **falsch:** Die Mehrheit ist eine andere Fahrgeste.
+- **nicht erkannt:** Mehrheit „unsicher“, keine Klasse erreicht 60 %, oder bei gezeigter Fahrgeste wird „keine“ erkannt.
 
 ---
 
-## 6. Offene Punkte vor dem Testtag
+## 5. Protokollierung
 
-- [ ] Gestenzuordnung und Befehlsliste festlegen (Geradeaus oder Rückwärts?)
-- [ ] Klassifikator dokumentieren: Wie wird „keine Geste“ ausgegeben? Gibt es eine Konfidenz?
-- [ ] Webcam-Modell, Auflösung, Bildrate ergänzen
-- [ ] Gestenhand festlegen
-- [ ] Fremdperson P3 anfragen
-- [ ] Testskript schreiben
-- [ ] Vorversuch (20–30 Versuche, nicht auswerten) → Fenster und Schwelle festlegen
-- [ ] `testplan.md` mit Erfüllungskriterium committen, Git-Tag setzen
+- Eine CSV-Datei pro Session, automatisch erzeugt vom Testprogramm.
+- Wichtige Spalten: `soll`, `ist_roh` (Mehrheitsklasse), `ist_befehl` (aktiver Befehl am Ende des Fensters), `anteil_mehrheit`, `konfidenz_mittel`, `bilder_im_fenster`, `status`, `zeiten_ms`.
+- Auffälligkeiten: keine markiert.
+- Personen pseudonymisiert: T1, T2 (im Training), E1, E2 (extern).
 
-## Zeitplan
+---
 
-| Zeitraum | Aufgabe |
+## 6. Auswertung
+
+Skript: `auswertung/auswertung_ff1.py` → Tabellen (CSV) und Abbildungen (PDF/PNG) in `auswertung/ergebnisse/`.
+
+| Kennzahl | Beschreibung |
 |---|---|
-| Woche 1 | Gesten festlegen, Testskript, Vorversuch |
-| Woche 2 | Testtag, Auswertung |
-| danach | Schreiben |
+| Erkennungsgenauigkeit | korrekt ÷ alle Versuche, mit 95-%-Konfidenzintervall (Wilson) |
+| Genauigkeit ohne „keine Geste“ | nur Fahrgesten F, B, L, R |
+| Genauigkeit je Geste | je Session, nur als Tendenz (n = 10) |
+| Fehlklassifikationen / nicht erkannt | Aufteilung der Fehler |
+| Konfusionsmatrix | Soll × Ist inkl. „unsicher“ |
+| Gefährliche Fehlausgaben | „keine Geste“ gezeigt, aber am Ende des Fensters Fahrbefehl aktiv |
+
+**Erfüllungskriterium Anforderung (85 %):** Gesamtgenauigkeit der Trainingspersonen über alle ihre Sessions (R0, A1, B2; n = 200). Erfüllt, wenn die untere Grenze des Konfidenzintervalls ≥ 85 % liegt. Externe Personen werden getrennt berichtet.
+
+---
+
+## 7. Abweichungen vom ursprünglichen Plan
+
+| Geplant | Durchgeführt | Folge |
+|---|---|---|
+| Python + MediaPipe | Browser + Edge Impulse | Forschungsfrage und Systembeschreibung anpassen |
+| Befehle V, L, R, G, S | F, B, L, R, S (Rückwärts statt Geradeaus) | Befehlsliste anpassen |
+| Referenzabstand 60 cm | 30 cm, Vergleich mit 60 cm | 90 cm entfällt |
+| Gegenlicht | nicht getestet | Lichteinfluss nur über „schwach“ |
+| jede Bedingung mit beiden Projektmitgliedern | je Bedingung eine Person | Einfluss von Bedingung und Person nicht trennbar |
+| einheitliches Bewertungsfenster | 1 s (T1 Referenz, E1, E2), 2 s (übrige) | Fenstereinfluss nicht trennbar |
+| externe Person je 50 Versuche | E1: 25, E2: 21 Versuche (Grund unbekannt) | breitere Konfidenzintervalle |
+| Luxmeter / Fotos | keine Messwerte | Licht nur qualitativ beschrieben |
+| Verarbeitungszeit pro Bild | nicht gemessen | entfällt; Modell rechnet nominell alle 150 ms |
+
+---
+
+## 8. Einschränkungen
+
+- Wenige Personen, nur zwei externe mit unvollständigen Läufen.
+- Je Bedingung nur eine Person; Fensterlänge unterschiedlich.
+- Lichtverhältnisse nicht messtechnisch erfasst.
+- Ein Ort, eine Kamera, ein Hintergrund.
+- Statisch gehaltene Gesten, keine Bedienung während der Fahrt.
+- „unsicher“ fasst Konfidenz < 0,80 und `unknown` zusammen; beide sind in den Daten nicht trennbar.
