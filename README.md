@@ -38,3 +38,8 @@ Startanleitung, Testmodi und Auswertung sind in der
 Für den Einstieg in das Projekt zunächst die Dokumentation unter `docs/`
 konsultieren. Zum Starten der Webanwendung und Durchführen der Tests der Anleitung
 in [Web/README.md](Web/README.md) folgen.
+
+## Projektvideos
+
+Im GitHub-Release [„Steuerung Modellauto Studienarbeit“](https://github.com/NeleGwz/Studienarbeit-Arduino-Fahrzeug-/releases)
+können vier Videos zum Projekt angesehen werden.
