@@ -27,6 +27,3 @@ Projektcode und Dokumentation:
 Vier Projektvideos sind im GitHub-Release
 [„Steuerung Modellauto Studienarbeit“](https://github.com/NeleGwz/Studienarbeit-Arduino-Fahrzeug-/releases)
 verfügbar.
-
-Für den Zugriff auf das Repro und die Videos bitte folgende E-Mail-Adresse für
-die Freigabe verwenden: **nganzweitz@outlook.de**.
