@@ -21,12 +21,7 @@ Lenkung; bei ausbleibenden oder unsicheren Befehlen stoppt das Fahrzeug.
 ## Projektstruktur
 
 - `Arduino IDE/` – Informationen zu den verwendeten Arduino-Versionen
-- `data/` – Daten
 - `docs/` – Projekt- und Testdokumentation
-- `results/` – Ergebnisse
-- `skripts/` – Hilfsskripte
-- `test/` – Tests
-- `thesis/` – Quellen und Dateien der Studienarbeit
 - `Web/` – Browseroberfläche, Gestenerkennung, Testabläufe und Arduino-Sketches
 
 Die Webanwendung umfasst Gestenerkennung und BLE-Fahrzeugtests. Voraussetzungen,
