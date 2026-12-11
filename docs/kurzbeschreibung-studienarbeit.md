@@ -20,10 +20,21 @@ Fahrzeugkommunikation sowie Funktionen für CSV-Export und Auswertung.
 Die technische Grundlage und die Testkonzepte sind vorhanden. Systematische
 Messreihen und daraus abgeleitete Ergebnisse sind ausgewertet und dokumentiert in der Studienarbeit.
 
-## Repro und Zugriff
+## Repro und Videos
 
-Projektcode und Dokumentation:
-[GitHub-Repro](https://github.com/NeleGwz/Studienarbeit-Arduino-Fahrzeug-).
-Vier Projektvideos sind im GitHub-Release
-[„Steuerung Modellauto Studienarbeit“](https://github.com/NeleGwz/Studienarbeit-Arduino-Fahrzeug-/releases)
-verfügbar.
+**GitHub-Repro:**  
+https://github.com/NeleGwz/Studienarbeit-Arduino-Fahrzeug-
+
+**GitHub-Release „Steuerung Modellauto Studienarbeit“:**  
+https://github.com/NeleGwz/Studienarbeit-Arduino-Fahrzeug-/releases/tag/Video-Sammlung
+
+### Direktlinks zu den vier Videos
+
+1. Fahrt draußen – Schlangenlinien:  
+   https://github.com/user-attachments/assets/ca091e8d-94e7-4a7f-9b33-f69e57dc5a30
+2. Fahrt draußen – Kreis:  
+   https://github.com/user-attachments/assets/3cf125c6-c912-4012-9355-7f17e542852e
+3. Gestenerkennung drinnen – Audrey, Vorwärts:  
+   https://github.com/user-attachments/assets/8533b554-87cd-45e3-87ab-9787b639fd9e
+4. Gestenerkennung drinnen – Nele, Lenkung:  
+   https://github.com/user-attachments/assets/205a94aa-0a96-4bee-83c2-18f93c232ab8
