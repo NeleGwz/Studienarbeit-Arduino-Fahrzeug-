@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <!-- Dokument-Metadaten -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gestensteuerung und BLE-Fahrzeugtest</title>
+  <!-- Seitenlayout -->
+  <style>
+    :root{color-scheme:dark;font-family:system-ui,sans-serif}body{max-width:1200px;margin:20px auto;padding:0 16px;background:#111827;color:#f9fafb}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{background:#1f2937;padding:16px;border-radius:12px;margin-bottom:16px}.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end}button,select,input{padding:10px 12px;border:1px solid #4b5563;border-radius:8px;background:#374151;color:#fff}button{cursor:pointer;border:0;background:#2563eb}button:disabled{opacity:.45;cursor:not-allowed}.stop{background:#dc2626;font-weight:800;font-size:1.05rem}.secondary{background:#4b5563}.success{background:#059669}.metric{background:#111827;border-radius:8px;padding:12px}.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.metric strong{display:block;font-size:1.35rem;margin-top:4px}video,canvas{width:100%;border-radius:8px;background:#000}#command{font-size:4rem;font-weight:700}.ok{color:#34d399}.warn{color:#fbbf24}.error{color:#f87171}pre{white-space:pre-wrap;max-height:260px;overflow:auto}.hidden{display:none}table{width:100%;border-collapse:collapse;font-size:.9rem}th,td{padding:8px;border-bottom:1px solid #374151;text-align:left}th{position:sticky;top:0;background:#374151}.table-wrap{max-height:330px;overflow:auto}label{display:flex;flex-direction:column;gap:5px;font-size:.9rem}.mode-note{color:#cbd5e1}.statusline{display:flex;gap:18px;flex-wrap:wrap}
+    @media(max-width:800px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}}
+  </style>
+</head>
+<body>
+  <h1>Gestensteuerung und BLE-Fahrzeugkommunikation</h1>
+  <!-- Modus und Verbindung -->
+  <section class="card">
+    <div class="controls">
+      <label>Testkonzept
+        <select id="testMode">
+          <option value="gesture">Gestenerkennung</option>
+          <option value="accuracy">Testkonzept 1: Gestenerkennungs-Auswertung</option>
+          <option value="ble">Testkonzept 2: BLE-Fahrzeugkommunikation</option>
+        </select>
+      </label>
+      <button id="startCamera">Kamera starten</button>
+      <button id="connectSerial">Arduino verbinden</button>
+      <button id="startRecognition" disabled>Erkennung starten</button>
+      <button id="stopRecognition" disabled class="secondary">Erkennung stoppen</button>
+      <button id="emergencyStop" class="stop">SOFORT-STOPP</button>
+    </div>
+    <p id="modeDescription" class="mode-note"></p>
+    <div class="statusline"><span>USB: <strong id="serialStatus" class="warn">nicht verbunden</strong></span><span>BLE: <strong id="bleStatus" class="warn">unbekannt</strong></span><span>Modell: <strong id="status" class="warn">wird geladen</strong></span></div>
+  </section>
+
+  <!-- Gestentest-Konfiguration -->
+  <section id="testAPanel" class="hidden">
+    <section class="card">
+      <h2>Test A: Gestenerkennung systematisch testen</h2>
+      <p>Die Versuche werden in zufälliger Reihenfolge angefordert. Kamera starten, Session konfigurieren und Test starten. Mit „Test stoppen“ wird der laufende Versuch abgeschlossen und die bisherige CSV-Auswertung gespeichert.</p>
+      <div class="controls">
+        <label>Session
+          <select id="taSession">
+            <option value="R0">R0 – normal</option>
+            <option value="A1">A1 – schwach</option>
+            <option value="A2">A2 – Gegenlicht</option>
+            <option value="B1">B1 – 30 cm</option>
+            <option value="B2">B2 – 90 cm</option>
+            <option value="C1">C1 – Fremdpersonen</option>
+            <option value="V0">V0 – Vorversuch</option>
+          </select>
+        </label>
+        <label>Person<input id="taPerson" value="P01"></label>
+        <label>Hand
+          <select id="taHand"><option value="rechts">Rechts</option><option value="links">Links</option></select>
+        </label>
+        <label>Wiederholungen je Geste<input id="taReps" type="number" min="1" max="100" value="20"></label>
+        <label>Blockpause nach Versuchen (0 = aus)<input id="taBlock" type="number" min="0" step="5" value="0"></label>
+        <label>Vorlauf in Sekunden<input id="taVorlauf" type="number" min="0.1" step="0.1" value="2"></label>
+        <label>Bewertungsfenster in Sekunden<input id="taFenster" type="number" min="0.1" step="0.1" value="1"></label>
+        <label>Pause zwischen Gesten in Sekunden<input id="taPauseS" type="number" min="0.1" step="0.1" value="2"></label>
+        <label>Softwareversion<input id="taVersion" value="unbekannt"></label>
+        <label>Zufalls-Seed<input id="taSeed" type="number"></label>
+      </div>
+      <div class="controls" style="margin-top:12px">
+        <button id="taStart" class="success">Test starten</button>
+        <button id="taPause" class="secondary" disabled>Pause</button>
+        <button id="taAbort" class="stop" disabled>Test stoppen</button>
+        <button id="taDownload" class="secondary">CSV herunterladen</button>
+      </div>
+      <div class="metric" style="margin-top:12px">
+        <strong id="taPrompt">–</strong>
+        <div id="taPhase">Kamera starten, dann Test starten.</div>
+        <div id="taCounter">–</div>
+      </div>
+      <p>Markierung für den aktuellen/letzten Versuch (<span id="taTagTarget">–</span>):</p>
+      <div class="controls">
+        <button data-tag="FG" class="secondary">Fehler Geste</button>
+        <button data-tag="ZS" class="secondary">Zwischenstörung</button>
+        <button data-tag="HR" class="secondary">Hand zurück</button>
+        <button data-tag="ST" class="secondary">Störung</button>
+        <button data-tag="TE" class="secondary">Technikfehler</button>
+      </div>
+      <p id="taTagInfo"></p>
+      <div class="controls">
+        <label>Gespeicherte Sessions<select id="taBackups"></select></label>
+        <button id="taBackupDownload" class="secondary">Gespeicherte CSV laden</button>
+        <button id="taBackupDelete" class="secondary">Gespeicherte Session löschen</button>
+      </div>
+    </section>
+  </section>
+
+  <!-- Live-Gestenerkennung -->
+  <section id="gesturePanel">
+    <div class="grid">
+      <section class="card"><video id="video" autoplay playsinline muted></video><canvas id="canvas" hidden></canvas></section>
+      <section class="card"><div>Erkannt: <strong id="label">–</strong></div><div>Confidence: <strong id="confidence">–</strong></div><div>Befehl:</div><div id="command">–</div></section>
+    </div>
+  </section>
+
+  <!-- BLE-Test und Auswertung -->
+  <section id="blePanel" class="hidden">
+    <section class="card">
+      <h2>Testkonzept 2 konfigurieren</h2>
+      <div class="controls">
+        <label>Test-ID<input id="testId" value="T01"></label>
+        <label>Entfernung in m<input id="distance" type="number" min="0" step="0.5" value="1"></label>
+        <label>Szenario<select id="scenario"><option>Freie Sicht</option><option>Person als Hindernis</option><option>Wand/Tür</option><option>WLAN belastet</option><option>Weitere Bluetooth-Geräte</option><option>Fahrzeug in Bewegung</option><option>Wiederverbindung</option><option>Sicherheit/Fail-Safe</option></select></label>
+        <label>Anzahl Befehle<input id="commandCount" type="number" min="1" max="10000" value="6"></label>
+        <label>Intervall ms<input id="intervalMs" type="number" min="100" value="1000"></label>
+        <label>ACK-Timeout ms<input id="timeoutMs" type="number" min="100" value="1000"></label>
+      </div>
+      <div class="controls" style="margin-top:12px">
+        <button data-command="F">Vorwärts</button><button data-command="B">Rückwärts</button><button data-command="L">Links</button><button data-command="R">Rechts</button><button data-command="S" class="stop">STOPP</button>
+        <button id="startAutoTest" class="success">Test starten</button><button id="stopAutoTest" class="secondary" disabled>Test stoppen</button><button id="exportSummaryCsv">Auswertung CSV</button><button id="exportCsv" class="secondary">Messdaten CSV</button><button id="clearMeasurements" class="secondary">Messdaten löschen</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Live-Auswertung</h2>
+      <div class="metrics"><div class="metric">Gesendet<strong id="mTotal">0</strong></div><div class="metric">Erfolgsquote<strong id="mSuccess">0,0 %</strong></div><div class="metric">RTT Mittel<strong id="mAvg">–</strong></div><div class="metric">RTT P95<strong id="mP95">–</strong></div><div class="metric">Timeouts<strong id="mTimeouts">0</strong></div><div class="metric">Abbrüche<strong id="mDisconnects">0</strong></div><div class="metric">Fehlbefehle<strong id="mWrong">0</strong></div><div class="metric">Bewertung<strong id="mResult">–</strong></div></div>
+    </section>
+    <section class="card"><h2>Messwerte</h2><div class="table-wrap"><table><thead><tr><th>ID</th><th>Befehl</th><th>Entfernung</th><th>Szenario</th><th>RTT</th><th>Arduino µs</th><th>Status</th></tr></thead><tbody id="measurementRows"></tbody></table></div></section>
+  </section>
+
+  <!-- Laufendes Protokoll -->
+  <section class="card"><h2>Protokoll</h2><pre id="log"></pre></section>
+  <!-- Anwendungs-Skripte -->
+  <script src="edge-impulse-standalone.js"></script><script src="run-impulse.js"></script><script src="app.js"></script><script src="test1.js"></script><script src="test2.js"></script>
+</body>
+</html>
